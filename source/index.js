@@ -153,9 +153,13 @@ else if (values.install) {
   }
 
   var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
+
+  var pre_path_popped = target.split(path.sep);
+  pre_path_popped?.pop();
+  pre_path_popped = pre_path_popped.join(path.sep);
+   console.log(pre_path_popped);
   
   if(fs.existsSync(target)){
-    
     if(!values.silent){
      console.log(`${installName} already exists in ${target} directory`);
     };
