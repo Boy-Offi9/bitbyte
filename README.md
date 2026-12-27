@@ -51,7 +51,7 @@ running `bytebin` with no options prints the version banner and license.
 
 `bots/auto_bots.json` is the list of bots bitbyte knows about:
 
-```
+```json
 {
   "name": "cypherMd",
   "url": "https://github.com/cybercyphers/cypher_md.git",
@@ -74,7 +74,7 @@ bitbyte keeps its copy of the registry in `~/.bytebin`. on each run it re-checks
 
 ## development
 
-```
+```bash
 node source/index.js [options]
 ```
 
