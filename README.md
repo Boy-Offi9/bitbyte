@@ -1,29 +1,41 @@
-# bitbyte
+# bytebin
 
 a small node CLI that sets up and manages self-hosted services on your machine, starting with WhatsApp bots. it resolves bot entries from its registry (`bots/auto_bots.json`), clones them where you want them, and tracks whether each registered repo is still reachable.
 
 ## requirements
 
-- node >= 20 (bitbyte has no dependencies beyond node itself)
+- node >= 20 (bytebin has no dependencies beyond node itself)
 - git (used by `--install`)
 
 ## install
 
 clone and run the launcher:
-
+ # shell
 ```bash
-git clone https://github.com/cybercyphers/bitbyte.git
-cd bitbyte
-chmod +x bit.sh
-./bit.sh
-cd ~
-./bitbin -v
+git clone https://github.com/cybercyphers/bytebin.git
+chmod +x bytebin/bit.sh
+./bytebin/bit.sh —version
 ```
+# NodeJs -ESM
+```shell
+  npm install bytebin
+```
+```Javascript
+ import { spawnSync } from "node:child_process"
+ spawnSync(
+   "npx",
+   ["bytebin", "—-version"],
+   {stdio: "inherit"}
+ );
+
+
+```
+
 
 ## usage
 
 ```bash
-bitbin [options]
+bytebin [options]
 
   -v, --version          print the current version
   -l, --list             list available bots
@@ -31,7 +43,7 @@ bitbin [options]
   -h, --help             show this message
 ```
 
-running `bitbyte` with no options prints the version banner and license.
+running `bytebin` with no options prints the version banner and license.
 
 ## the bot registry
 
@@ -56,7 +68,7 @@ running `bitbyte` with no options prints the version banner and license.
 
 ## state
 
-bitbyte keeps its copy of the registry in `~/.bitbin`. on each run it re-checks any entry whose reachability check is older than a week, stamps the result, and saves the full list back. deleting `~/.bitbin` resets it to the bundled registry.
+bitbyte keeps its copy of the registry in `~/.bytebin`. on each run it re-checks any entry whose reachability check is older than a week, stamps the result, and saves the full list back. deleting `~/.bytebin` resets it to the bundled registry.
 
 ## development
 
