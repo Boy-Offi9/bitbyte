@@ -1,8 +1,8 @@
 #!/bin/bash
-# bitbyte launcher: needs node >= 20, runs the CLI with all args passed through
+# bytebin launcher: needs node >= 20, runs the CLI with all args passed through
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "bitbyte needs node.js (>= 20) installed: https://nodejs.org" >&2
+  echo "bytebin needs node.js (>= 20) installed: https://nodejs.org" >&2
   exit 1
 fi
 
@@ -22,8 +22,8 @@ SCRIPT_DIR=$(node -e "
 
   const candidates = [
     realDirPath,
-    path.resolve(realDirPath, '..', 'bitbyte'),
-    path.resolve(rawDirPath, '..', 'bitbyte')
+    path.resolve(realDirPath, '..', 'bytebin'),
+    path.resolve(rawDirPath, '..', 'bytebin')
   ];
 
   const match = candidates.find(d => fs.existsSync(path.join(d, 'source', 'index.js')));
