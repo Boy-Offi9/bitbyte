@@ -152,7 +152,7 @@ else if (values.install) {
     var fetchedContributors = configFetchJson("contributors");
     console.log("CONTRIBUTORS\n");
     
-    for(const [key,value] of contributionArray){
+    for(const [key,value] of fetchedContributors){
       
       if(String(key) && String(value)){
       console.log(`
