@@ -159,7 +159,7 @@ else if (values.install) {
        console.log(`installing ${installName?.trim()?.toLowerCase()} into ${target} directory....`);
     }
   var clone = spawnSync("git", ["clone", bot.url, target], {
-    stdio: values.silent? "inherit" : "ignore",
+    stdio: values.silent? "ignore" : "inherit",
   });
       
   if (clone.status !== 0) {
