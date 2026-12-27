@@ -148,11 +148,11 @@ else if (values.install) {
 
   //devs fetch routes
   
-  else if(values.devs){
+  else if(values.devs && positional.length === 0){
     var fetchedContributors = configFetchJson("contributors");
-    console.log("\s\sCONTRIBUTORS\n");
+    console.log("\s\s\sCONTRIBUTORS\n");
     
-    for(const arg of fetchedContributors).length){
+    for(const arg of fetchedContributors.length){
        console.log(`
        Dev:  ${arg?.name || "N/A},
        Repo_url:  ${arg?.name || "N/A"},
