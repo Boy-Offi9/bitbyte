@@ -5,7 +5,28 @@ import {
   
 import path,{ dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 var __dirname = dirname(fileURLToPath(import.meta.url));
+
+export function checkGitRemote(url){
+  if(!url || typeof url !== "string"){
+    return false;
+  }
+
+  var probe = spawnSync("git",["ls-remote", url, "HEAD"],{ stdio: "ignore", timeout: 10000 });
+
+  return probe.status === 0;
+}
+
+export function needsRefresh(entry, now = Date.now()){
+  var last = entry?.lastLive;
+
+  if(typeof last !== "number" && typeof last !== "string"){
+    return true;
+  }
+
+  return (parseInt(last) + 604800000) <= Number(now);
+}
 
 export default async function verifyReachability(){  
 try{
@@ -43,21 +64,15 @@ try{
    for await(var arg of readObj){
       
     var pre_arg = arg;
-      var isPast = (parseInt(pre_arg?.lastLive) + 604800000) <= Number(Date.now());
+    var isPast = needsRefresh(pre_arg);
       
-   /*console.log((((typeof arg?.lastLive) !== "number") || isPast));*/
+    /*console.log((((typeof arg?.lastLive) !== "number") || isPast));*/
          
-   if(((typeof arg?.lastLive) !== "number" && typeof arg?.lastLive !== "string") || isPast){
-         shouldCommit = true;
+    if(isPast){
+       shouldCommit = true;
         
-        pre_arg.lastLive = Date.now();    
-        var fetchGit = await fetch(pre_arg?.url, {
-  method: "GET",
-  signal: AbortSignal.timeout(5000)
-})
-  .then((res) => (pre_arg.isLive = res.status === 200 && res?.ok))
-  .catch(() => (pre_arg.isLive = false));
-      fetchGit = null;
+      pre_arg.lastLive = Date.now();    
+      pre_arg.isLive = checkGitRemote(pre_arg?.url);
 /*
       updated entries replace their copy in the array;
 */
