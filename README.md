@@ -41,6 +41,8 @@ bytebin [options]
   -l, --list             list available bots
   -i, --install <name>   clone the named bot into ./<name>
   -h, --help             show this message
+  -d  —-devs             list all contributors
+
 ```
 
 running `bytebin` with no options prints the version banner and license.
