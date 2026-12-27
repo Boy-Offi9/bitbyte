@@ -61,3 +61,7 @@ export function help(){
   console.log(`invalid command call, try cmd: bitbyte --help`);
   process.exit(1);
 }
+
+export default returnError(e){
+  console.error(`${e?.stack || "unknown" }: An error occured while processing request`);
+}
