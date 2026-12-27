@@ -31,3 +31,5 @@ jobs:
           node source/index.js --list
       - name: launcher smoke test
         run: ./bit.sh --version
+      - name: unit tests
+        run: npm test

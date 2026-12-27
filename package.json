@@ -1,11 +1,14 @@
 {
-  "name":"bitbyte",
-  "version":"0.0.1",
-  "description":"a small node CLI that sets up and manages self-hosted services, starting with WhatsApp bots",
-  "type":"module",
-  "bin":{
-    "bitbyte":"./bit.sh"
+  "name": "bitbyte",
+  "version": "0.0.1",
+  "description": "a small node CLI that sets up and manages self-hosted services, starting with WhatsApp bots",
+  "type": "module",
+  "bin": {
+    "bitbyte": "./bit.sh"
   },
-  "dependencies":{},
-  "devDependencies":{}
+  "dependencies": {},
+  "devDependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }
