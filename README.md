@@ -17,7 +17,7 @@ chmod +x bytebin/bit.sh
 ./bytebin/bit.sh —version
 ```
 # NodeJs -ESM
-```shell
+```bash
   npm install bytebin
 ```
 ```Javascript
