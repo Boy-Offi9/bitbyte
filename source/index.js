@@ -58,6 +58,10 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
 });
 
+var home_dir_path =  path.join(process.cwd(),".bitbin");
+    /*/binbin as autobot file in system*/
+var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
+
 //nothing
 if (args.length < 3) {
   //console.log(fs.existsSync(license_path));
@@ -116,14 +120,21 @@ else if (values.install) {
 
   if (!installName) {
     console.error(
-      "--install needs a bot name, run `bitbyte --list` to see the available ones"
+      "--install or -i needs a bot name, run `bitbyte --list` to see the available ones"
     );
     process.exit(1);
   }
-
+  
   var bots = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "../bots", "auto_bots.json"), "utf8")
+    fs.existsSync(home_dir_path) ? 
+    fs.readFileSync(
+      home_dir_path,
+      "utf8"
+    ) : 
+    fs.readFileSync(system_dir_path,"utf8");
   );
+  console.log(bots);
+  
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
 
   if (!bot) {
@@ -153,11 +164,11 @@ else if (values.install) {
     console.log("\t\tCONTRIBUTORS");
     
 for(var arg of fetchedContributors){
-  console.log(`
-  Dev:  ${arg?.name || "N/A"}
+  console.log(`Dev:  ${arg?.name || "N/A"}
   Repo_url:  ${arg?.name || "N/A"}
   Telegram: ${arg?.telegram || "N/A"}`?.trim());
-    }
+    };
+    process.exit(0);
   }
   
 //plugin list route;
@@ -165,12 +176,19 @@ else if (values.list) {
   if (values.list && positionals.length > 0) {
     help();
   } else {
-    var readContent = fs.readFileSync(
-      path.join(__dirname, "../bots", "auto_bots.json"),
+    
+    
+    var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
+      home_dir_path,
       "utf8"
-    );
-    var listed = JSON.parse(readContent);
+    ) : fs.readFileSync(system_dir_path,"utf8");
 
+    try{
+var listed = JSON.parse(readContent);
+    }catch{
+      throw new Error("The json file has beem tampered with, re-installation is required");
+    };
+    
     for (var bot of listed) {
       console.log(`${bot.name}
   repo:     ${bot.url}
