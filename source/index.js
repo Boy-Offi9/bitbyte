@@ -163,7 +163,13 @@ else if (values.install) {
      if(!values.silent){
        console.log(`${pre_path_popped} does not exists in your directory tree, creating directory...`);     
      }
-
+fs.mkdirSync(String(pre_path_popped),{
+  recursive:true,
+  force:true
+                                     });
+    if(!values.silent){
+      console.log(`${pre_path_popped} creation success`); 
+    }
    }
   else if(
     !fs.existsSync(String(pre_path_popped)) 
