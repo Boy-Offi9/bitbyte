@@ -154,7 +154,7 @@ else if (values.install) {
     
     for(const [key,value] of Object.entries(fetchedContributors)){
       
-      if((key && value !== null) && String(value))?.trim() !== ""){
+      if((key && value !== null) && String(value)?.trim() !== ""){
       console.log(`
         ${key}:    ${value}
       `);
