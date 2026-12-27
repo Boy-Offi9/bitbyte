@@ -158,7 +158,7 @@ else if (values.install) {
   pre_path_popped?.pop();
   pre_path_popped = pre_path_popped.join(path.sep);
    
-  if(!fs.exitsSync(String(pre_path_popped)) 
+  if(!fs.existsSync(String(pre_path_popped)) 
       && !fs.existsSync(path.join(os.homedir(),String(bot.name)?.trim()?.toLowerCase()))){
      if(!values.silent){
        console.log(`${pre_path_popped} does not exists in your directory tree, creating directory...`);     
