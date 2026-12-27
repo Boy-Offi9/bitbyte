@@ -148,7 +148,7 @@ else if (values.install) {
 
   //devs fetch routes
   
-  else if(values.devs && positional.length === 0){
+  else if(values.devs && positionals.length === 0){
     var fetchedContributors = configFetchJson("contributors");
     console.log("\s\s\sCONTRIBUTORS\n");
     
