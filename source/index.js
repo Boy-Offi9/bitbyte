@@ -12,7 +12,6 @@ import {
 } from "../modules/module.js";
   
 import path,{ dirname } from 'node:path';
-import { spawnSync } from "node:child_process";
 import { 
   fileURLToPath
 } from 'node:url';
@@ -29,7 +28,7 @@ const args = process.argv;
 //argvs;
 
 const { values, positionals } = parseArgs({
-  args: process.argv.slice(2),
+  args: process.argv.slice(1),
   
   options:{
     version:{
@@ -55,7 +54,7 @@ const { values, positionals } = parseArgs({
 
 
 //nothing
-if(args.length < 3){
+if(args.length === 1 || args.length < 2){
   //console.log(fs.existsSync(license_path));
   
   var readLicense = `MIT License
@@ -80,7 +79,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
   
-  console.log(`bitbyte 2026, a standalone computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
+  console.log(`BITBIN 2026, a standalon computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
   `);
   readLicense = null;
 }
@@ -104,41 +103,13 @@ else{
 }
 
 if(values?.help){
-  console.log(`usage: bitbyte [options]
-
-  -v, --version              print the current version
-  -l, --list                 list available bots
-  -i, --install <name>       clone the named bot into ./<name>
-  -h, --help                 show this message`);
+  console.log("please wait for an update...");
   process.exit(0);
 }
 //install | clone  route
 
 else if(values.install){
-  var installName = (typeof values.install === "string" && values.install) || positionals[0];
-
-  if(!installName){
-    console.error("--install needs a bot name, run `bitbyte --list` to see the available ones");
-    process.exit(1);
-  }
-
-  var bots = JSON.parse(fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"),"utf8"));
-  var bot = bots.find((entry) => entry.name === installName);
-
-  if(!bot){
-    console.error(`unknown bot: ${installName}, run \`bitbyte --list\` to see the available ones`);
-    process.exit(1);
-  }
-
-  var target = path.join(process.cwd(), bot.name);
-  var clone = spawnSync("git",["clone", bot.url, target],{ stdio: "inherit" });
-
-  if(clone.status !== 0){
-    console.error(`could not clone ${bot.url}`);
-    process.exit(1);
-  }
-
-  console.log(`${bot.name} installed to ${target}`);
+  fs.writeFileSync(path.join(process.cwd(),(positionals[0] || "index" )),"");
 }
 
   //plugin list route;
@@ -148,17 +119,10 @@ else if(values.list){
     help();
   }else{
     
-  var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"),"utf8");
-  var listed = JSON.parse(readContent);
-
-  for(var bot of listed){
-    console.log(`${bot.name}
-  repo:     ${bot.url}
-  category: ${bot.category || "unknown"}
-  syntax:   ${bot.syntax || "unknown"}
-  live:     ${bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive}`);
+  var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"));
+    
+    console.log(JSON.parse(readContent));
   };
-  }
 }
 
 
