@@ -9,10 +9,10 @@ import {
   help,
   verifyGit,
   process,
+  spawnSync
 } from "../modules/module.js";
 
 import path, { dirname } from "node:path";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
