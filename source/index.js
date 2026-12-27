@@ -165,18 +165,14 @@ else if (values.install) {
      }
 
    }
-  else{
-       console.error(`${String(bot.name)?.trim()} already exists in your directory at ${String(target)}`);
-
-    fs.mkdirSync(String(pre_path_popped,{
-      recursive:true,
-      force:true
-}));
+  else if(
+    !fs.existsSync(String(pre_path_popped)) 
+      &&                                           fs.existsSync(path.join(os.homedir(),String(bot.name)?.trim()?.toLowerCase()))
+  ){
     
-     if(!values.silent){
-       console.log(`${pre_path_popped} creation success.`);
-     }
-     }
+       console.error(`${String(bot.name)?.trim()} already exists in your directory at ${String(target)}`);
+   process.exit(1);
+     };
         
 
   
