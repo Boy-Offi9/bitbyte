@@ -13,19 +13,21 @@ if [ "$NODE_MAJOR" -lt 20 ]; then
 fi
 
 SCRIPT_DIR=$(node -e "
-  const fs = require('fs');
-  const path = require('path');
-  const rawDir = path.dirname(path.resolve(process.argv[1]));
-  const realDir = path.dirname(fs.realpathSync(process.argv[1]));
+//in commonjs
+
+  const fs= require('fs');
+  const path= require('path');
+  const rawDirPath= path.dirname(path.resolve(process.argv[1]));
+  const realDirPath= path.dirname(fs.realpathSync(process.argv[1]));
 
   const candidates = [
-    realDir,
-    path.resolve(realDir, '..', 'bitbyte'),
-    path.resolve(rawDir, '..', 'bitbyte')
+    realDirPath,
+    path.resolve(realDirPath, '..', 'bitbyte'),
+    path.resolve(rawDirPath, '..', 'bitbyte')
   ];
 
   const match = candidates.find(d => fs.existsSync(path.join(d, 'source', 'index.js')));
-  console.log(match || realDir);
+  console.log(match || realDirPath);
 " "${BASH_SOURCE[0]}")
 
 exec node "$SCRIPT_DIR/source/index.js" "$@"
