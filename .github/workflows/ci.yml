@@ -26,10 +26,10 @@ jobs:
           node --check pre_install_check.js
       - name: cli smoke test
         run: |
-          node source/index.js
+          node source/index.js --version
           node source/index.js --help
           node source/index.js --list
       - name: launcher smoke test
-        run: ./bit.sh -v
+        run: ./bit.sh
       - name: unit tests
         run: npm test
