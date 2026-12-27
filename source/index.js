@@ -53,6 +53,10 @@ const { values, positionals } = parseArgs({
     devs: {
       short: "d",
       "type":"boolean"
+    },
+    silent: {
+      short: "s",
+      type: "boolean"
     }
   },
   allowPositionals: true,
@@ -124,6 +128,11 @@ else if (values.install) {
     );
     process.exit(1);
   }
+   var target = path.join(process.cwd(), bot.name);
+  if(fs.existsSync(target){
+     console.log(`${intallName} already exists in ${target} directory`);
+    process.exit(1);
+  };
   
   var bots = JSON.parse(
     fs.existsSync(home_dir_path) ? 
@@ -144,17 +153,23 @@ else if (values.install) {
     process.exit(1);
   }
 
-  var target = path.join(process.cwd(), bot.name);
+  var target = path.join(process.cwd(), String(bot.name));
+  
+  if(values.silent){
+       console.log(`installing ${installName?.trim()?.toLowerCase()} into ${target} directory....`);
+    }
   var clone = spawnSync("git", ["clone", bot.url, target], {
-    stdio: "inherit",
+    stdio: values.silent? "inherit" : "ignore",
   });
-
+      
   if (clone.status !== 0) {
     console.error(`could not clone ${bot.url} it might have been toggled to private or revoked`);
     process.exit(1);
   }
-
+if(values.silent){
   console.log(`${bot.name} installation success to ${target}`);
+};
+  process.exit(0);
 }
 
   //devs fetch routes
