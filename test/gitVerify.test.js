@@ -11,7 +11,7 @@ const { default: verifyReachability } = await import("../bots/gitVerify.js");
 assert.equal(typeof verifyReachability, "function");
 
 function makeLocalRepo() {
-  const dir = mkdtempSync(path.join(tmpdir(), "bitbyte-test-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "bytebin-test-"));
   execFileSync("git", ["init", "--bare", "-q", dir]);
   return dir;
 }
@@ -26,7 +26,7 @@ test("checkGitRemote accepts a real local bare repo", () => {
 });
 
 test("checkGitRemote rejects a missing repo", () => {
-  assert.equal(checkGitRemote(path.join(tmpdir(), "bitbyte-does-not-exist")), false);
+  assert.equal(checkGitRemote(path.join(tmpdir(), "bytebin-does-not-exist")), false);
 });
 
 test("checkGitRemote rejects empty and non-string urls", () => {
