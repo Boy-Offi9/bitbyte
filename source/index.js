@@ -152,7 +152,7 @@ else if (values.install) {
     var fetchedContributors = configFetchJson("contributors");
     console.log("\s\s\sCONTRIBUTORS\n");
     
-    for(const arg of fetchedContributors.length){
+    for(const arg of fetchedContributors){
        console.log(`
        Dev:  ${arg?.name || "N/A"},
        Repo_url:  ${arg?.name || "N/A"},
