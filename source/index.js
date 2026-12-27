@@ -65,7 +65,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
 });
 
-var home_dir_path =  path.join(process.cwd(),".bitbin");
+var home_dir_path =  path.join(process.cwd(),".bytebin");
     /*/binbin as autobot file in system*/
 var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 
@@ -95,7 +95,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
 
-  console.log(`bitbyte 2026, a standalone computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
+  console.log(`bytebin 2026, a standalone computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
   `);
   readLicense = null;
 }
@@ -110,7 +110,7 @@ if (values?.version && positionals.length > 0) {
 }
 
 if (values?.help) {
-  console.log(`usage: bitbyte [options]
+  console.log(`usage: bytebin [options]
 
   -v, --version              print the current version
   -l, --list                 list available bots
@@ -128,7 +128,7 @@ else if (values.install) {
 
   if (!installName) {
     console.error(
-      "--install or -i needs a bot name, run `bitbyte --list` to see the available ones"
+      "--install or -i needs a bot name, run `bytebin --list` to see the available ones"
     );
     process.exit(1);
   }
@@ -147,7 +147,7 @@ else if (values.install) {
 
   if (!bot) {
     console.error(
-      `unknown bot: ${installName}, run \`bitbyte --list\` to see the available ones`
+      `unknown bot: ${installName}, run \`bytebin --list\` to see the available ones`
     );
     process.exit(1);
   };
