@@ -131,7 +131,7 @@ else if (values.install) {
       home_dir_path,
       "utf8"
     ) : 
-    fs.readFileSync(system_dir_path,"utf8");
+    fs.readFileSync(system_dir_path,"utf8")
   );
   console.log(bots);
   
@@ -181,7 +181,7 @@ else if (values.list) {
     var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
       home_dir_path,
       "utf8"
-    ) : fs.readFileSync(system_dir_path,"utf8");
+    ) : fs.readFileSync(system_dir_path,"utf8")
 
     try{
 var listed = JSON.parse(readContent);
