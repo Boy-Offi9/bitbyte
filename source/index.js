@@ -139,12 +139,6 @@ else if (values.install) {
     fs.readFileSync(system_dir_path,"utf8")
   );
 
-  var target = path.join(process.cwd(), bot.name);
-  if(fs.existsSync(target)){
-     console.log(`${intallName} already exists in ${target} directory`);
-    process.exit(1);
-  };
-  
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
 
   if (!bot) {
@@ -154,7 +148,11 @@ else if (values.install) {
     process.exit(1);
   }
 
-  var target = path.join(process.cwd(), String(bot.name));
+  var target = path.join(process.cwd(), bot.name);
+  if(fs.existsSync(target)){
+     console.log(`${intallName} already exists in ${target} directory`);
+    process.exit(1);
+  };
   
   if(values.silent){
        console.log(`installing ${installName?.trim()?.toLowerCase()} into ${target} directory....`);
