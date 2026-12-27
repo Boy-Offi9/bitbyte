@@ -118,6 +118,7 @@ if (values?.help) {
   process.exit(0);
 }
 //install | clone  route
+  
 else if (values.install) {
   var installName =
     (typeof values.install === "string" && values.install) || positionals[0];
@@ -154,7 +155,7 @@ else if (values.install) {
     process.exit(1);
   };
   
-  if(values.silent){
+  if(!values.silent){
        console.log(`installing ${installName?.trim()?.toLowerCase()} into ${target} directory....`);
     }
   var clone = spawnSync("git", ["clone", bot.url, target], {
@@ -165,7 +166,7 @@ else if (values.install) {
     console.error(`could not clone ${bot.url} it might have been toggled to private or revoked`);
     process.exit(1);
   }
-if(values.silent){
+if(!values.silent){
   console.log(`${bot.name} installation success to ${target}`);
 };
   process.exit(0);
