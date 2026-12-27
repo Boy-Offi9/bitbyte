@@ -52,7 +52,7 @@ const { values, positionals } = parseArgs({
     },
     devs: {
       short: "d",
-      "type"::"boolean"
+      "type":"boolean"
     }
   },
   allowPositionals: true,
