@@ -12,5 +12,7 @@ if [ "$NODE_MAJOR" -lt 20 ]; then
   exit 1
 fi
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REAL_SCRIPT=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || realpath "${BASH_SOURCE[0]}")
+SCRIPT_DIR=$(dirname "$REAL_SCRIPT")
+
 exec node "$SCRIPT_DIR/source/index.js" "$@"
