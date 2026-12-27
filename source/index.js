@@ -175,3 +175,13 @@ else if (values.list) {
     }
   }
 }
+
+
+process.on("uncaughtExeption",(uExp)=>{
+  return returnErr(uExp);
+})
+
+
+process.on("uncaughtRejection",(uRjn)=>{
+  return returnErr(uRjn);
+})
