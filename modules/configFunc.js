@@ -62,6 +62,6 @@ export function help(){
   process.exit(1);
 }
 
-export default function returnError(e){
+export default function returnErr(e){
   console.error(`${e?.stack || "unknown" }: An error occured while processing request`);
 }
