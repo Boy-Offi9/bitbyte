@@ -12,7 +12,20 @@ if [ "$NODE_MAJOR" -lt 20 ]; then
   exit 1
 fi
 
-REAL_SCRIPT=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || realpath "${BASH_SOURCE[0]}")
-SCRIPT_DIR=$(dirname "$REAL_SCRIPT")
+SCRIPT_DIR=$(node -e "
+  const fs = require('fs');
+  const path = require('path');
+  const rawDir = path.dirname(path.resolve(process.argv[1]));
+  const realDir = path.dirname(fs.realpathSync(process.argv[1]));
+
+  const candidates = [
+    realDir,
+    path.resolve(realDir, '..', 'bitbyte'),
+    path.resolve(rawDir, '..', 'bitbyte')
+  ];
+
+  const match = candidates.find(d => fs.existsSync(path.join(d, 'source', 'index.js')));
+  console.log(match || realDir);
+" "${BASH_SOURCE[0]}")
 
 exec node "$SCRIPT_DIR/source/index.js" "$@"
