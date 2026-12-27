@@ -103,13 +103,18 @@ else{
 }
 
 if(values?.help){
-  console.log("please wait for an update...");
+  console.log(`usage: bitbyte [options]
+
+  -v, --version              print the current version
+  -l, --list                 list available bots
+  -i, --install <name>       clone the named bot into ./<name>
+  -h, --help                 show this message`);
   process.exit(0);
 }
 //install | clone  route
 
 else if(values.install){
-  fs.writeFileSync(path.join(process.cwd(),(positionals[0] || "index" )),"");
+  //soon
 }
 
   //plugin list route;
@@ -121,7 +126,6 @@ else if(values.list){
     
   var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"));
     
-    console.log(JSON.parse(readContent));
   };
 }
 
