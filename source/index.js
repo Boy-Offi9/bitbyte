@@ -57,6 +57,9 @@ const { values, positionals } = parseArgs({
     silent: {
       short: "s",
       type: "boolean"
+    },
+    dir: {
+      type: "string"
     }
   },
   allowPositionals: true,
@@ -149,7 +152,8 @@ else if (values.install) {
     process.exit(1);
   }
 
-  var target = path.join(process.cwd(), bot.name);
+  var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
+  
   if(fs.existsSync(target)){
     
     if(!values.silent){
