@@ -150,15 +150,14 @@ else if (values.install) {
   
   else if(values.devs){
     var fetchedContributors = configFetchJson("contributors");
-    console.log("CONTRIBUTORS\n");
+    console.log("\s\sCONTRIBUTORS\n");
     
-    for(const [key,value] of Object.entries(fetchedContributors)){
-      
-      if((key && value !== null) && String(value)?.trim() !== ""){
-      console.log(`
-        ${key}:    ${value}
-      `);
-      }
+    for(const arg of fetchedContributors).length){
+       console.log(`
+       Dev:  ${arg?.name || "N/A},
+       Repo_url:  ${arg?.name || "N/A"},
+       Telegram: ${arg?.telegram || "N/A"}
+       `);
     }
   }
   
