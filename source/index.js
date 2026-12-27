@@ -49,6 +49,10 @@ const { values, positionals } = parseArgs({
       short: "l",
       type: "boolean",
     },
+    devs: {
+      short: "d",
+      "type"::"boolean"
+    }
   },
   allowPositionals: true,
 });
@@ -134,13 +138,20 @@ else if (values.install) {
   });
 
   if (clone.status !== 0) {
-    console.error(`could not clone ${bot.url}`);
+    console.error(`could not clone ${bot.url} it might have been toggled to private or revoked`);
     process.exit(1);
   }
 
-  console.log(`${bot.name} installed to ${target}`);
+  console.log(`${bot.name} installation success to ${target}`);
 }
 
+  //devs fetch routes
+  
+  else if(values.devs){
+    var fetchedContributors = configFetchJson("contributors");
+    console.log(fetchedContributors);
+  }
+  
 //plugin list route;
 else if (values.list) {
   if (values.list && positionals.length > 0) {
