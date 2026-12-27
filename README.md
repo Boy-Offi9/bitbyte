@@ -22,7 +22,7 @@ cd ~
 
 ## usage
 
-```
+```bash
 bitbin [options]
 
   -v, --version          print the current version
@@ -49,7 +49,7 @@ running `bitbyte` with no options prints the version banner and license.
 }
 ```
 
-- `name` is what you pass to `--install`
+- `name` is what you pass to `--install` thay can be found in auto_bots.json
 - `url` is the git repo to clone
 - `category` and `syntax` describe the bot (free-form for now)
 - `lastLive` / `isLive` are managed by bitbyte, leave them `null`
