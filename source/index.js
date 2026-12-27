@@ -9,7 +9,8 @@ import {
   help,
   verifyGit,
   process,
-  spawnSync
+  spawnSync,
+  returnErr
 } from "../modules/module.js";
 
 import path, { dirname } from "node:path";
