@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in bitbyte is broken or behaving wrong
+description: Something in bytebin is broken or behaving wrong
 labels: [bug]
 body:
   - type: textarea
@@ -13,7 +13,7 @@ body:
     id: command
     attributes:
       label: Command you ran
-      placeholder: bitbyte --install cypherMd
+      placeholder: bytebin --install cyphermd
     validations:
       required: true
   - type: input
