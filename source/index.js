@@ -150,14 +150,35 @@ else if (values.install) {
       `unknown bot: ${installName}, run \`bitbyte --list\` to see the available ones`
     );
     process.exit(1);
-  }
+  };
 
   var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
 
   var pre_path_popped = target.split(path.sep);
   pre_path_popped?.pop();
   pre_path_popped = pre_path_popped.join(path.sep);
-   console.log(pre_path_popped);
+   
+  if(!fs.exitsSync(String(pre_path_popped)) 
+      && !fs.existsSync(path.join(os.homedir(),String(bot.name)?.trim()?.toLowerCase()))){
+     if(!values.silent){
+       console.log(`${pre_path_popped} does not exists in your directory tree, creating directory...`);     
+     }
+
+   }
+  else{
+       console.error(`${String(bot.name)?.trim()} already exists in your directory at ${String(target)}`);
+
+    fs.mkdirSync(String(pre_path_popped,{
+      recursive:true,
+      force:true
+}));
+    
+     if(!values.silent){
+       console.log(`${pre_path_popped} creation success.`);
+     }
+     }
+        
+
   
   if(fs.existsSync(target)){
     if(!values.silent){
