@@ -129,7 +129,7 @@ else if (values.install) {
     process.exit(1);
   }
    var target = path.join(process.cwd(), bot.name);
-  if(fs.existsSync(target){
+  if(fs.existsSync(target)){
      console.log(`${intallName} already exists in ${target} directory`);
     process.exit(1);
   };
