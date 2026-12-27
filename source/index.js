@@ -124,7 +124,7 @@ else if (values.install) {
   var bots = JSON.parse(
     fs.readFileSync(path.join(__dirname, "../bots", "auto_bots.json"), "utf8")
   );
-  var bot = bots.find((entry) => entry.name === installName);
+  var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
 
   if (!bot) {
     console.error(
@@ -150,14 +150,14 @@ else if (values.install) {
   
   else if(values.devs && positionals.length === 0){
     var fetchedContributors = configFetchJson("contributors");
-    console.log("\s\s\sCONTRIBUTORS\n");
+    console.log("\t\tCONTRIBUTORS");
     
-    for(const arg of fetchedContributors){
+for(var arg of fetchedContributors){
        console.log(`
        Dev:  ${arg?.name || "N/A"},
        Repo_url:  ${arg?.name || "N/A"},
        Telegram: ${arg?.telegram || "N/A"}
-       `);
+       `?.trim());
     }
   }
   
