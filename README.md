@@ -22,9 +22,13 @@ chmod +x bytebin/bit.sh
 ```
 ```Javascript
  import { spawnSync } from "node:child_process"
+ 
  spawnSync(
-   "npx",
-   ["bytebin", "—-version"],
+ /* 
+ npx to find bytebin standalone binary exec any where in your directory automatically
+ */
+   "npx" /*|| path to standalone binary executable*/,
+   ["bytebin", "--version"],
    {stdio: "inherit"}
  );
 
