@@ -20,7 +20,7 @@ var __dirname = dirname(fileURLToPath(import.meta.url));
 var verified_response = await verifyGit();
 
 if(!verified_response.ok){
-  console.error(verified_response.reason || "unknown error, reinstall required or wait for a stable version" )
+  console.error(verified_response.reason || "unknown error, reinstall required or wait for a stable version if possible" )
    process.exit(1);
 };
 
@@ -107,8 +107,8 @@ if(values?.help){
 
   -v, --version              print the current version
   -l, --list                 list available bots
-  -i, --install <name>       clone the named bot into ./<name>
-  -h, --help                 show this message`);
+  -i, --install <name>       clone the verified named bot into ./<name>
+  -h, --help                 show this message again`);
   process.exit(0);
 }
 //install | clone  route
