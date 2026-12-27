@@ -3,7 +3,13 @@ import os from 'node:os';
 import { parseArgs } from 'node:util';
 import process from 'node:process';
 import '../pre_install_check.js';
-import { sleep, configFetchJs, configFetchJson, help } from './configFunc.js';
+import { 
+  sleep, 
+  configFetchJs, 
+  configFetchJson,
+  help,
+  returnErr
+} from './configFunc.js';
 import verifyGit from '../bots/gitVerify.js';
 import { spawnSync } from "node:child_process";
 
@@ -20,5 +26,6 @@ export {
   configFetchJson,
   help,
   verifyGit,
-  spawnSync
+  spawnSync,
+  returnErr
 };
