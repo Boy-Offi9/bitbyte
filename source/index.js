@@ -152,9 +152,9 @@ else if (values.install) {
     var fetchedContributors = configFetchJson("contributors");
     console.log("CONTRIBUTORS\n");
     
-    for(const [key,value] of fetchedContributors){
+    for(const [key,value] of Object.entries(fetchedContributors)){
       
-      if(String(key) && String(value)){
+      if((key && value !== null) && String(value))?.trim() !== ""){
       console.log(`
         ${key}:    ${value}
       `);
