@@ -154,7 +154,7 @@ else if (values.install) {
     
     for(const arg of fetchedContributors.length){
        console.log(`
-       Dev:  ${arg?.name || "N/A},
+       Dev:  ${arg?.name || "N/A"},
        Repo_url:  ${arg?.name || "N/A"},
        Telegram: ${arg?.telegram || "N/A"}
        `);
