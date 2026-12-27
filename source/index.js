@@ -154,7 +154,7 @@ else if (values.install) {
     
     for(const [key,value] of contributionArray){
       
-      if(String(key) && String(value);){
+      if(String(key) && String(value)){
       console.log(`
         ${key}:    ${value}
       `);
@@ -187,7 +187,7 @@ else if (values.list) {
 
 
 process.on("uncaughtExeption",(uExp)=>{
-  return returnErr(uExp || "unknown excpetion);
+  return returnErr(uExp || "unknown excpetion");
 })
 
 
