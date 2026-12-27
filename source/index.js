@@ -90,8 +90,6 @@ SOFTWARE.`;
 }
 
 if (values?.version && positionals.length > 0) {
-  //soon;
-
   help();
 } else {
   if (values?.version && positionals.length === 0) {
@@ -106,7 +104,9 @@ if (values?.help) {
   -v, --version              print the current version
   -l, --list                 list available bots
   -i, --install <name>       clone the named bot into ./<name>
-  -h, --help                 show this message`);
+  -h, --help                 show this message
+  -d --devs.                 List all contributors
+  `);
   process.exit(0);
 }
 //install | clone  route
@@ -150,7 +150,16 @@ else if (values.install) {
   
   else if(values.devs){
     var fetchedContributors = configFetchJson("contributors");
-    console.log(fetchedContributors);
+    console.log("CONTRIBUTORS\n");
+    
+    for(const [key,value] of contributionArray){
+      
+      if(String(key) && String(value);){
+      console.log(`
+        ${key}:    ${value}
+      `);
+      }
+    }
   }
   
 //plugin list route;
@@ -178,10 +187,10 @@ else if (values.list) {
 
 
 process.on("uncaughtExeption",(uExp)=>{
-  return returnErr(uExp);
+  return returnErr(uExp || "unknown excpetion);
 })
 
 
 process.on("uncaughtRejection",(uRjn)=>{
-  return returnErr(uRjn);
+  return returnErr(uRjn || "unknown rejection" );
 })
