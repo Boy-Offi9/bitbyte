@@ -151,7 +151,7 @@ else if (values.install) {
 
   var target = path.join(process.cwd(), bot.name);
   if(fs.existsSync(target)){
-     console.log(`${intallName} already exists in ${target} directory`);
+     console.log(`${installName} already exists in ${target} directory`);
     process.exit(1);
   };
   
@@ -167,7 +167,7 @@ else if (values.install) {
     process.exit(1);
   }
 if(!values.silent){
-  console.log(`${bot.name} installation success to ${target}`);
+  console.log(`${bot.name} installation success to path ${target}`);
 };
   process.exit(0);
 }
