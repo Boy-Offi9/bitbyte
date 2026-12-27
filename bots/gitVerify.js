@@ -36,7 +36,7 @@ try{
    each user git verification;
 */
    var bot_file_path = path.join(__dirname, "auto_bots.json");
-   var bot_home_path = path.join(os.homedir(), ".bitbin");
+   var bot_home_path = path.join(os.homedir(), ".bytebin");
    
    var readObj = (await fs.promises
   .readFile(bot_home_path, "utf8")
