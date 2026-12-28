@@ -71,7 +71,17 @@ export function returnErr(e){
     reason: errDetail
   }
 }
-
-export function parseJson(){
-  var 
+ 
+export function parseJson(file_path=path.join(__dirname,os.homedir(),".bytebin")){
+  file_path = (fs.existsSync(filePath) ? filePath : fs.existsSync(path.join(__dirname,"../bots","auto_bots.json")) ? path.join(__dirname,"../bots","auto_bots.json") : null);
+  
+  if(!filePath){
+    throw new Error("the file path provided does not e ists in your directory");
+  };
+  var readFileContent= null;
+  try{
+      readFileContent =  JSON.parse(fs.readFileSync(filePath,"utf8"));
+  }catch{
+    readFileContent =
+  }
 }
