@@ -1,3 +1,9 @@
+import 
+  path,
+{ dirname } 
+  from "node:path";
+import { fileURLToPath } from "node:url";
+var __dirname = dirname(fileURLToPath(import.meta.url));
 import fs from 'node:fs';
 import os from 'node:os';
 import { parseArgs } from 'node:util';
