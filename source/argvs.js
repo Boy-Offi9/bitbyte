@@ -45,7 +45,7 @@ try{
     },
     session:{
       type: "string",
-      short:"ss"
+      short:"S"
     },
     phone:{
       type:"string"
@@ -58,7 +58,6 @@ try{
 }))
 
 } catch (err) {
-  console.error(e);
    help();
   };
 
