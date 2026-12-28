@@ -39,17 +39,19 @@ try{
    var bot_home_path = path.join(os.homedir(), ".bytebin");
   /*write to file if the file is not yet created or has been revoked manually*/
   //be moved in future
-  onsole.log(fs.existsSync(bot_file_path));process.exit();
+  
    if(!fs.existsSync(bot_home_path)){
-     fs.writeFileSync(bot_home_path,"");
+     fs.writeFileSync(bot_home_path,"",{
+       recursive:true
+     });
    };
   
-   var readObj = (await fs.promises
+   var readObj = await (fs.promises
   .readFile(bot_home_path, "utf8")
   .then(JSON.parse)
-  .catch(async() => fs.promises.readFile(bot_file_path,"utf8").then(JSON.parse).catch(()=> null)));
+  .catch(async() =>fs.promises.readFile(bot_file_path,"utf8").then(JSON.parse).catch(()=> null)));
 
-    
+    console.log(readObj);
   if(!readObj){
     throw new Error("an important json file missing from directory, reinstall program");
     //fallback, miracle happen;
