@@ -37,7 +37,9 @@ try{
 */
    var bot_file_path = path.join(__dirname,".","auto_bots.json");
    var bot_home_path = path.join(os.homedir(), ".bytebin");
-  /*write to file if the file is not yet created or has beem revoked manually*/
+  /*write to file if the file is not yet created or has been revoked manually*/
+  //be moved in future
+  console.log(fs.existsSync(bot_file_path));
   
    if(!fs.existsSync(bot_home_path)){
      fs.writeFileSync(bot_home_path,"");
