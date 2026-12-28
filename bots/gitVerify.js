@@ -35,9 +35,14 @@ try{
 /*
    each user git verification;
 */
-   var bot_file_path = path.join(__dirname, "auto_bots.json");
+   var bot_file_path = path.join(__dirname,".","auto_bots.json");
    var bot_home_path = path.join(os.homedir(), ".bytebin");
-   
+  /*write to file if the file is not yet created or has beem revoked manually*/
+  
+   if(!fs.existsSync(bot_home_path)){
+     fs.writeFileSync(bot_home_path,"");
+   };
+  
    var readObj = (await fs.promises
   .readFile(bot_home_path, "utf8")
   .then(JSON.parse)
@@ -49,7 +54,7 @@ try{
     //fallback, miracle happen;
      return { 
        ok:false, 
-       reason:"json file missing from directory"
+       reason:"both json file missing from directory"
      };
   };
 
