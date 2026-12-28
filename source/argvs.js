@@ -1,6 +1,12 @@
-import { parseArgs } from "../modules/module.js";
+import { 
+  parseArgs,
+  help
+} from "../modules/module.js";
+var values,positionals;
 
-export const { values, positionals } = parseArgs({
+try{ 
+  
+  ({ values, positionals }) = parseArgs({
   args: process.argv.slice(2),
 
   options: {
@@ -34,3 +40,7 @@ export const { values, positionals } = parseArgs({
   },
   allowPositionals: true,
 });
+
+catch (err) {
+  return help();
+  }
