@@ -53,7 +53,7 @@ running `bytebin` with no options prints the version banner and license.
 
 ## the bot registry
 
-`bots/auto_bots.json` is the list of bots bitbyte knows about:
+`bots/auto_bots.json` is the list of bots bytebin knows about:
 
 ```json
 {
@@ -71,11 +71,11 @@ running `bytebin` with no options prints the version banner and license.
 - `url` is the git repo to clone
 - `category` is what type of bot it is `WAB` for Whatsapp-Bot `AIM` for ai model and more
 - `syntax` is how the bot is used whether in terminal style prefix or normal 
-- `lastLive` / `isLive` are managed by bitbyte, leave them `null`
+- `lastLive` / `isLive` are managed by bytebin, leave them `null`
 
 ## state
 
-bitbyte keeps its copy of the registry in `~/.bytebin`. on each run it re-checks any entry whose reachability check is older than a week, stamps the result, and saves the full list back. deleting `~/.bytebin` resets it to the bundled registry.
+bytebin keeps its copy of the registry in `~/.bytebin`. on each run it re-checks any entry whose reachability check is older than a week, stamps the result, and saves the full list back. deleting `~/.bytebin` resets it to the bundled registry.
 
 ## development
 
