@@ -213,10 +213,12 @@ if(!values?.silent){
 };
   process.exit(0);
 }
+   /*bot setup route;*/
 else if(values?.setup){
+  var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
-  console.log(readObj);
-  //bot setup route;
+  var specificObject = readObj.find(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
+ console.log(specificObject);
   
 }
 
