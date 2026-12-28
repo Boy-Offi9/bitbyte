@@ -84,7 +84,7 @@ if (values?.help) {
 
   //devs fetch routes
   
-  else if(values.devs && positionals.length === 0){
+  else if(values?.devs && positionals.length === 0){
     var fetchedContributors = configFetchJson("contributors");
     console.log("\t\t\tCONTRIBUTORS");
     
@@ -97,7 +97,7 @@ for(var arg of fetchedContributors){
   }
   
 //plugin list route;
-else if (values.list) {
+else if (values?.list) {
   if (values.list && positionals.length > 0) {
     help();
   } else {
@@ -128,7 +128,7 @@ var listed = JSON.parse(readContent);
 
 //install | clone  route
   
-else if (values.install) {
+else if (values?.install) {
   var installName =
     (typeof values.install === "string" && values.install) || positionals[0];
 
@@ -204,16 +204,16 @@ fs.mkdirSync(String(pre_path_popped),{
     stdio: values.silent? "ignore" : "inherit",
   });
       
-  if (clone.status !== 0) {
+  if (clone?.status !== 0) {
     console.error(`could not clone ${bot.url} it might have been toggled to private or revoked`);
     process.exit(1);
   }
-if(!values.silent){
+if(!values?.silent){
   console.log(`${bot.name} installation success to path ${target}`);
 };
   process.exit(0);
 }
-else if(values.setup){
+else if(values?.setup){
   var readObj = parseJson();
   console.log(readObj);
   //bot setup route;
