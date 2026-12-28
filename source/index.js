@@ -157,6 +157,16 @@ else if (values.install) {
 
   var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
 
+  /*/one copy of a bot at a time: refuse before cloning if the same repo
+  already sits at the target, in the home directory or in the working
+  directory, so an install with an absolute path never duplicates an
+  existing install and the other way around*/
+  var alreadyAt = [target, path.join(os.homedir(), installName), path.join(process.cwd(), installName.toLowerCase())].find(fs.existsSync);
+  if(alreadyAt){
+    console.error(`${installName} already exists at ${alreadyAt}, remove it first or pick another name with --dir`);
+    process.exit(1);
+  }
+
   var pre_path_popped = target.split(path.sep);
   pre_path_popped?.pop();
   pre_path_popped = pre_path_popped.join(path.sep);
