@@ -2,11 +2,13 @@ import {
   parseArgs,
   help
 } from "../modules/module.js";
+//declare tmp values;
+
 var values,positionals;
 
 try{ 
   
-  ({ values, positionals }) = parseArgs({
+  ({ values, positionals } = parseArgs({
   args: process.argv.slice(2),
 
   options: {
@@ -39,7 +41,7 @@ try{
     }
   },
   allowPositionals: true,
-});
+}))
 
 catch (err) {
   return help();
