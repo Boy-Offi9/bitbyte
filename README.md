@@ -69,7 +69,8 @@ running `bytebin` with no options prints the version banner and license.
 
 - `name` is what you pass to `--install` thay can be found in auto_bots.json
 - `url` is the git repo to clone
-- `category` and `syntax` describe the bot (free-form for now)
+- `category` is what type of bot it is `WAB` for Whatsapp-Bot `AIM` for ai model and more
+- `syntax` is how the bot is used whether in terminal style prefix or normal 
 - `lastLive` / `isLive` are managed by bitbyte, leave them `null`
 
 ## state
