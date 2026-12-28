@@ -73,7 +73,7 @@ export function returnErr(e){
  
 export function parseJson(filePath=String(home_dir_path)){
   
-  file_path = ((fs.existsSync(filePath)) 
+  filePath = ((fs.existsSync(filePath)) 
                ? 
                filePath 
                : 
