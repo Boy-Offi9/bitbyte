@@ -64,6 +64,7 @@ try{
   }
   else{
     returnErr(err);
+    process.exit(1);
   }
   };
 
