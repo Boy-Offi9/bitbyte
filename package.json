@@ -16,7 +16,7 @@
     }
   ],
   "bin": {
-    "bitbyte": "./bit.sh"
+    "bytebin": "./bit.sh"
   },
   "dependencies": {},
   "devDependencies": {},
