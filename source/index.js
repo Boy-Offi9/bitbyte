@@ -78,6 +78,51 @@ if (values?.help) {
   `);
   process.exit(0);
 }
+
+  //devs fetch routes
+  
+  else if(values.devs && positionals.length === 0){
+    var fetchedContributors = configFetchJson("contributors");
+    console.log("\t\t\tCONTRIBUTORS");
+    
+for(var arg of fetchedContributors){
+  console.log(`Dev:  ${arg?.name || "N/A"}
+  Repo_url:  ${arg?.url || "N/A"}
+  Telegram: ${arg?.telegram || "N/A"}`?.trim());
+    };
+    process.exit(0);
+  }
+  
+//plugin list route;
+else if (values.list) {
+  if (values.list && positionals.length > 0) {
+    help();
+  } else {
+    
+    
+    var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
+      home_dir_path,
+      "utf8"
+    ) : fs.readFileSync(system_dir_path,"utf8")
+
+    try{
+var listed = JSON.parse(readContent);
+    }catch{
+      throw new Error("The json file has beem tampered with, re-installation is required");
+    };
+    
+    for (var bot of listed) {
+      console.log(`${bot.name}
+  repo:     ${bot.url}
+  category: ${bot.category || "unknown"}
+  syntax:   ${bot.syntax || "unknown"}
+  live:     ${
+    bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive
+  }`);
+    }
+  }
+}
+
 //install | clone  route
   
 else if (values.install) {
@@ -166,49 +211,6 @@ if(!values.silent){
   process.exit(0);
 }
 
-  //devs fetch routes
-  
-  else if(values.devs && positionals.length === 0){
-    var fetchedContributors = configFetchJson("contributors");
-    console.log("\t\t\tCONTRIBUTORS");
-    
-for(var arg of fetchedContributors){
-  console.log(`Dev:  ${arg?.name || "N/A"}
-  Repo_url:  ${arg?.url || "N/A"}
-  Telegram: ${arg?.telegram || "N/A"}`?.trim());
-    };
-    process.exit(0);
-  }
-  
-//plugin list route;
-else if (values.list) {
-  if (values.list && positionals.length > 0) {
-    help();
-  } else {
-    
-    
-    var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
-      home_dir_path,
-      "utf8"
-    ) : fs.readFileSync(system_dir_path,"utf8")
-
-    try{
-var listed = JSON.parse(readContent);
-    }catch{
-      throw new Error("The json file has beem tampered with, re-installation is required");
-    };
-    
-    for (var bot of listed) {
-      console.log(`${bot.name}
-  repo:     ${bot.url}
-  category: ${bot.category || "unknown"}
-  syntax:   ${bot.syntax || "unknown"}
-  live:     ${
-    bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive
-  }`);
-    }
-  }
-}
 
 
 process.on("uncaughtException",(uExp)=>{
