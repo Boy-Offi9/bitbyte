@@ -12,6 +12,9 @@ import {
   spawnSync,
   returnErr
 } from "../modules/module.js";
+import {
+  parseJson
+} from "../modules/configFuncs.js";
 import { 
   values,
   positionals
