@@ -71,3 +71,7 @@ export function returnErr(e){
     reason: errDetail
   }
 }
+
+export function parseJson(){
+  var 
+}
