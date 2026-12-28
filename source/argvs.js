@@ -43,6 +43,6 @@ try{
   allowPositionals: true,
 }))
 
-catch (err) {
+} catch (err) {
   return help();
   }
