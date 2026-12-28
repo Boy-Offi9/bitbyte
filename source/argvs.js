@@ -38,6 +38,20 @@ try{
     },
     dir: {
       type: "string"
+    },
+
+    setup: {
+      type: "string",
+    },
+    session:{
+      type: "string",
+      short:"ss"
+    },
+    phone:{
+      type:"string"
+    },
+    prefix: {
+      type: "string"
     }
   },
   allowPositionals: true,
