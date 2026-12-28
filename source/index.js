@@ -217,9 +217,7 @@ else if(values.setup){
   var readObj = parseJson();
   console.log(readObj);
   //bot setup route;
-  if(){
-    
-  }
+  
 }
 
 
