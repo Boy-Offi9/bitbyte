@@ -71,7 +71,7 @@ export function returnErr(e){
   }
 }
  
-export function parseJson(file_path=path.join(__dirname,os.homedir(),".bytebin")){
+export function parseJson(filePath=String(home_dir_path)){
   
   file_path = ((fs.existsSync(filePath)) 
                ? 
