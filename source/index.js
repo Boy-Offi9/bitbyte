@@ -14,7 +14,7 @@ import {
 } from "../modules/module.js";
 import {
   parseJson
-} from "../modules/configFuncs.js";
+} from "../modules/configFunc.js";
 import { 
   values,
   positionals
