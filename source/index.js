@@ -213,7 +213,7 @@ if(!values.silent){
   
   else if(values.devs && positionals.length === 0){
     var fetchedContributors = configFetchJson("contributors");
-    console.log("\t\tCONTRIBUTORS");
+    console.log("\t\t\tCONTRIBUTORS");
     
 for(var arg of fetchedContributors){
   console.log(`Dev:  ${arg?.name || "N/A"}
