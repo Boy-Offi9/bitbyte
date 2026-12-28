@@ -44,5 +44,10 @@ try{
 }))
 
 } catch (err) {
-  return help();
-  }
+   help();
+  };
+
+export {
+  values,
+  positionals
+};
