@@ -15,7 +15,7 @@ import {
 import { 
   values,
   positionals
-} from "./argvs";
+} from "./argvs.js";
 import 
   path,
 { dirname } 
