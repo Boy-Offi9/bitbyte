@@ -41,15 +41,16 @@ try{
   //be moved in future
   
    if(!fs.existsSync(bot_home_path)){
-     fs.writeFileSync(bot_home_path,"");
+     fs.writeFileSync(bot_home_path,"",{
+       recursive:true
+     });
    };
   
-   var readObj = (await fs.promises
+   var readObj = await (fs.promises
   .readFile(bot_home_path, "utf8")
   .then(JSON.parse)
-  .catch(async() => fs.promises.readFile(bot_file_path,"utf8").then(JSON.parse).catch(()=> null)));
-
-    
+  .catch(async() =>fs.promises.readFile(bot_file_path,"utf8").then(JSON.parse).catch((e)=> null)));
+  
   if(!readObj){
     throw new Error("an important json file missing from directory, reinstall program");
     //fallback, miracle happen;
