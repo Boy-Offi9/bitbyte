@@ -1,6 +1,7 @@
 import { 
   parseArgs,
-  help
+  help,
+  returnErr
 } from "../modules/module.js";
 //declare tmp values;
 
