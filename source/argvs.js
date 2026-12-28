@@ -58,7 +58,12 @@ try{
 }))
 
 } catch (err) {
+  if((String(err?.code)?.trim()?.toUpperCase() === 'ERR_PARSE_ARGS_UNKNOWN_OPTION'){
    help();
+  }
+  else{
+    return returnErr(e);
+  }
   };
 
 export {
