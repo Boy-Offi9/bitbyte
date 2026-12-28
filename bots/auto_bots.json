@@ -7,5 +7,14 @@
   "syntax": "terminal",
   "lastLive": null,
   "isLive":null
-}
+},
+  {
+    "name":"levanter",
+    "url":"https://github.com/lyfe00011/levanter",
+    "verified":"true",
+    "category":"WAB",
+    "syntax":"normal"
+    "lastlive":null,
+    "isLive":null
+  }
 ]
