@@ -227,7 +227,7 @@ else if(values?.setup){
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
    
-     returnErr(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setUpName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`);
+     returnErr(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`);
     process.exit(1);
   }
   else{
