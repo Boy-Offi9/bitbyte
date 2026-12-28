@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path,{ dirname } from 'node:path';
 import { 
   fileURLToPath, 
-  pathToFileURL
 } from 'node:url';
 import os from "node:os";
 var __dirname = dirname(fileURLToPath(import.meta.url));
@@ -73,15 +72,31 @@ export function returnErr(e){
 }
  
 export function parseJson(file_path=path.join(__dirname,os.homedir(),".bytebin")){
-  file_path = (fs.existsSync(filePath) ? filePath : fs.existsSync(path.join(__dirname,"../bots","auto_bots.json")) ? path.join(__dirname,"../bots","auto_bots.json") : null);
+  
+  file_path = ((fs.existsSync(filePath)) 
+               ? 
+               filePath 
+               : 
+fs.existsSync(home_dir_path) 
+               ? 
+              home_dir_path
+               : 
+        fs.existsSync(system_dir_path) 
+               ? 
+               system_dir_path
+               :
+               null
+              );
   
   if(!filePath){
     throw new Error("the file path provided does not e ists in your directory");
   };
+  
   var readFileContent= null;
   try{
       readFileContent =  JSON.parse(fs.readFileSync(filePath,"utf8"));
   }catch{
-    readFileContent =
+    readFileContent = JSON.parse(fs.readFileSync(system_dir_path));
   }
+  return readFileContent;
 }
