@@ -12,8 +12,17 @@ import {
   spawnSync,
   returnErr
 } from "../modules/module.js";
-
-import path, { dirname } from "node:path";
+import {
+  parseJson
+} from "../modules/configFunc.js";
+import { 
+  values,
+  positionals
+} from "./argvs.js";
+import 
+  path,
+{ dirname } 
+  from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -30,40 +39,7 @@ if (!verified_response.ok) {
 const args = process.argv;
 //argvs;
 
-const { values, positionals } = parseArgs({
-  args: process.argv.slice(2),
 
-  options: {
-    version: {
-      short: "v",
-      type: "boolean",
-    },
-    help: {
-      short: "h",
-      type: "boolean",
-    },
-    install: {
-      short: "i",
-      type: "string",
-    },
-    list: {
-      short: "l",
-      type: "boolean",
-    },
-    devs: {
-      short: "d",
-      "type":"boolean"
-    },
-    silent: {
-      short: "s",
-      type: "boolean"
-    },
-    dir: {
-      type: "string"
-    }
-  },
-  allowPositionals: true,
-});
 
 var home_dir_path =  path.join(os.homedir(), ".bytebin");
     /*/bytebin registry: verifyGit stamps it in the home directory, so the
@@ -73,28 +49,12 @@ var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 //nothing
 if (args.length < 3) {
   //console.log(fs.existsSync(license_path));
-
-  var readLicense = `MIT License
-
-Copyright (c) 2026 cyber cyphers
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.`;
+ const licensePath = path.join(__dirname,"..","LICENSE");
+  
+  var readLicense = (fs.existsSync(licensePath) ? fs.readFileSync(licensePath,{
+    encoding:"utf8",
+    recursive: true
+  }) : "N/A");
 
   console.log(`bytebin 2026, a standalone computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
   `);
@@ -121,9 +81,54 @@ if (values?.help) {
   `);
   process.exit(0);
 }
+
+  //devs fetch routes
+  
+  else if(values?.devs && positionals.length === 0){
+    var fetchedContributors = configFetchJson("contributors");
+    console.log("\t\t\tCONTRIBUTORS");
+    
+for(var arg of fetchedContributors){
+  console.log(`Dev:  ${arg?.name || "N/A"}
+  Repo_url:  ${arg?.url || "N/A"}
+  Telegram: ${arg?.telegram || "N/A"}`?.trim());
+    };
+    process.exit(0);
+  }
+  
+//plugin list route;
+else if (values?.list) {
+  if (values.list && positionals.length > 0) {
+    help();
+  } else {
+    
+    
+    var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
+      home_dir_path,
+      "utf8"
+    ) : fs.readFileSync(system_dir_path,"utf8")
+
+    try{
+var listed = JSON.parse(readContent);
+    }catch{
+      throw new Error("The json file has beem tampered with, re-installation is required");
+    };
+    
+    for (var bot of listed) {
+      console.log(`${bot.name}
+  repo:     ${bot.url}
+  category: ${bot.category || "unknown"}
+  syntax:   ${bot.syntax || "unknown"}
+  live:     ${
+    bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive
+  }`);
+    }
+  }
+}
+
 //install | clone  route
   
-else if (values.install) {
+else if (values?.install) {
   var installName =
     (typeof values.install === "string" && values.install) || positionals[0];
 
@@ -199,59 +204,39 @@ fs.mkdirSync(String(pre_path_popped),{
     stdio: values.silent? "ignore" : "inherit",
   });
       
-  if (clone.status !== 0) {
+  if (clone?.status !== 0) {
     console.error(`could not clone ${bot.url} it might have been toggled to private or revoked`);
     process.exit(1);
   }
-if(!values.silent){
+if(!values?.silent){
   console.log(`${bot.name} installation success to path ${target}`);
 };
   process.exit(0);
 }
+   /*bot setup route;*/
+else if(values?.setup){
+  var setupName = values?.setup?.trim()?.toLowerCase();
+  var readObj = parseJson();
+  var specificObject = readObj.some(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
+  if(!specificObject){
+    console.error(
+      `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
+    );
+    process.exit(1);
+  };
 
-  //devs fetch routes
-  
-  else if(values.devs && positionals.length === 0){
-    var fetchedContributors = configFetchJson("contributors");
-    console.log("\t\t\tCONTRIBUTORS");
+  if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
+   
+     returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`));
+    process.exit(1);
+  }
+  else{
+     //soon to update
     
-for(var arg of fetchedContributors){
-  console.log(`Dev:  ${arg?.name || "N/A"}
-  Repo_url:  ${arg?.url || "N/A"}
-  Telegram: ${arg?.telegram || "N/A"}`?.trim());
-    };
-    process.exit(0);
   }
   
-//plugin list route;
-else if (values.list) {
-  if (values.list && positionals.length > 0) {
-    help();
-  } else {
-    
-    
-    var readContent = fs.existsSync(home_dir_path) ? fs.readFileSync(
-      home_dir_path,
-      "utf8"
-    ) : fs.readFileSync(system_dir_path,"utf8")
-
-    try{
-var listed = JSON.parse(readContent);
-    }catch{
-      throw new Error("The json file has beem tampered with, re-installation is required");
-    };
-    
-    for (var bot of listed) {
-      console.log(`${bot.name}
-  repo:     ${bot.url}
-  category: ${bot.category || "unknown"}
-  syntax:   ${bot.syntax || "unknown"}
-  live:     ${
-    bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive
-  }`);
-    }
-  }
 }
+
 
 
 process.on("uncaughtException",(uExp)=>{

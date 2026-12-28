@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path,{ dirname } from 'node:path';
 import { 
   fileURLToPath, 
-  pathToFileURL
 } from 'node:url';
 import os from "node:os";
 var __dirname = dirname(fileURLToPath(import.meta.url));
@@ -14,7 +13,7 @@ import {
   execFileSync
 } from "child_process"
 import crypto from "node:crypto";
-
+import { system_dir_path,home_dir_path } from "./module.js";
 
 
 export async function sleep(milliseconds){
@@ -63,5 +62,41 @@ export function help(){
 }
 
 export function returnErr(e){
-  console.error(`${e?.stack || "unknown" }: An error occured while processing request`);
+  var errDetail = (e?.stack || e?.message || "unknown")
+  console.error(`${errDetail}: An error occured while processing request`);
+  
+  return {
+    ok:false,
+    reason: errDetail
+  }
+}
+ 
+export function parseJson(filePath=String(home_dir_path)){
+  
+  filePath = ((fs.existsSync(filePath)) 
+               ? 
+               filePath 
+               : 
+fs.existsSync(home_dir_path) 
+               ? 
+              home_dir_path
+               : 
+        fs.existsSync(system_dir_path) 
+               ? 
+               system_dir_path
+               :
+               null
+              );
+  
+  if(!filePath){
+    throw new Error("the file path provided does not e ists in your directory");
+  };
+  
+  var readFileContent= null;
+  try{
+      readFileContent =  JSON.parse(fs.readFileSync(filePath,"utf8"));
+  }catch{
+    readFileContent = JSON.parse(fs.readFileSync(system_dir_path));
+  }
+  return readFileContent;
 }
