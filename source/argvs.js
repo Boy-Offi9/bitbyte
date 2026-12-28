@@ -58,6 +58,7 @@ try{
 }))
 
 } catch (err) {
+  console.error(e);
    help();
   };
 
