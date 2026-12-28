@@ -217,11 +217,21 @@ if(!values?.silent){
 else if(values?.setup){
   var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
-  var specificObject = readObj.find(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
+  var specificObject = readObj.some(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
+  if(!specificObject){
     console.error(
       `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
     );
     process.exit(1);
+  };
+
+  if(!(values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
+    return returnErr(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setUpName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`);
+  }
+  else{
+    console.log(values);
+  }
+  
 }
 
 
