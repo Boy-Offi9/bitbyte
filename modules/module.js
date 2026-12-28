@@ -27,5 +27,6 @@ export {
   verifyGit,
   spawnSync,
   returnErr,
-  system_dir_pat
+  system_dir_path,
+  home_dir_path
 };
