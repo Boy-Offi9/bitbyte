@@ -65,8 +65,9 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
 });
 
-var home_dir_path =  path.join(process.cwd(),".bytebin");
-    /*/binbin as autobot file in system*/
+var home_dir_path =  path.join(os.homedir(), ".bytebin");
+    /*/bytebin registry: verifyGit stamps it in the home directory, so the
+    CLI reads the same file instead of a cwd copy that never gets updated*/
 var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 
 //nothing
@@ -134,14 +135,16 @@ else if (values.install) {
   }
    
   
-  var bots = JSON.parse(
-    fs.existsSync(home_dir_path) ? 
-    fs.readFileSync(
-      home_dir_path,
-      "utf8"
-    ) : 
-    fs.readFileSync(system_dir_path,"utf8")
-  );
+  var readRegistry = fs.existsSync(home_dir_path) ?
+    fs.readFileSync(home_dir_path, "utf8") :
+    fs.readFileSync(system_dir_path, "utf8");
+  var bots;
+  try {
+    bots = JSON.parse(readRegistry);
+  } catch {
+    console.error("the bytebin registry file has been tampered with, re-installation is required");
+    process.exit(1);
+  }
 
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
 
@@ -157,29 +160,19 @@ else if (values.install) {
   var pre_path_popped = target.split(path.sep);
   pre_path_popped?.pop();
   pre_path_popped = pre_path_popped.join(path.sep);
-   
-  if(!fs.existsSync(String(pre_path_popped)) 
-      && !fs.existsSync(path.join(os.homedir(),String(bot.name)?.trim()?.toLowerCase()))){
+
+  if(!fs.existsSync(String(pre_path_popped))){
      if(!values.silent){
-       console.log(`${pre_path_popped} does not exists in your directory tree, creating directory...`);     
+       console.log(`${pre_path_popped} does not exists in your directory tree, creating directory...`);
      }
 fs.mkdirSync(String(pre_path_popped),{
   recursive:true,
   force:true
                                      });
     if(!values.silent){
-      console.log(`${pre_path_popped} creation success`); 
+      console.log(`${pre_path_popped} creation success`);
     }
-   }
-  else if(
-    !fs.existsSync(String(pre_path_popped)) 
-      &&                                           fs.existsSync(path.join(os.homedir(),String(bot.name)?.trim()?.toLowerCase()))
-  ){
-    
-       console.error(`${String(bot.name)?.trim()} already exists in your directory at ${String(target)}`);
-   process.exit(1);
-     };
-        
+  }
 
   
   if(fs.existsSync(target)){
@@ -214,7 +207,7 @@ if(!values.silent){
     
 for(var arg of fetchedContributors){
   console.log(`Dev:  ${arg?.name || "N/A"}
-  Repo_url:  ${arg?.name || "N/A"}
+  Repo_url:  ${arg?.url || "N/A"}
   Telegram: ${arg?.telegram || "N/A"}`?.trim());
     };
     process.exit(0);
@@ -251,11 +244,11 @@ var listed = JSON.parse(readContent);
 }
 
 
-process.on("uncaughtExeption",(uExp)=>{
+process.on("uncaughtException",(uExp)=>{
   return returnErr(uExp || "unknown excpetion");
 })
 
 
-process.on("uncaughtRejection",(uRjn)=>{
+process.on("unhandledRejection",(uRjn)=>{
   return returnErr(uRjn || "unknown rejection" );
 })

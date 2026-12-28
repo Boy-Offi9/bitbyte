@@ -58,7 +58,7 @@ export function configFetchJson(data,dir="../",file="package.json"){
 
 
 export function help(){
-  console.log(`invalid command call, try cmd: bitbyte --help`);
+  console.log(`invalid command call, try cmd: bytebin --help`);
   process.exit(1);
 }
 
