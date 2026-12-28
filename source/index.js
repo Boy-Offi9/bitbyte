@@ -214,7 +214,8 @@ if(!values.silent){
   process.exit(0);
 }
 else if(values.setup){
-  var readObj = fs.
+  var readObj = parseJson();
+  console.log(readObj);
   //bot setup route;
   if(){
     
