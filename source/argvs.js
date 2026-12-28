@@ -63,7 +63,7 @@ try{
    help();
   }
   else{
-    returnErr(e);
+    returnErr(err);
   }
   };
 
