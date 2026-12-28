@@ -1,0 +1,22 @@
+# Tests and CI/CD workflows
+test/
+.github/
+
+# Development & environment configs
+.gitignore
+.npmignore
+.npmrc
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tgz
+.cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
