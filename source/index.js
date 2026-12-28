@@ -218,8 +218,10 @@ else if(values?.setup){
   var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
   var specificObject = readObj.find(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
- console.log(specificObject);
-  
+    console.error(
+      `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
+    );
+    process.exit(1);
 }
 
 
