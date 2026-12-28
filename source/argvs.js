@@ -59,7 +59,7 @@ try{
 }))
 
 } catch (err) {
-  if((String(err?.code)?.trim()?.toUpperCase() === 'ERR_PARSE_ARGS_UNKNOWN_OPTION'){
+  if(String(err?.code)?.trim()?.toUpperCase() === 'ERR_PARSE_ARGS_UNKNOWN_OPTION'){
    help();
   }
   else{
