@@ -10,12 +10,16 @@ import {
   verifyGit,
   process,
   spawnSync,
-  returnErr,
+  returnErr
+} from "../modules/module.js";
+import { 
   values,
   positionals
-} from "../modules/module.js";
-
-import path, { dirname } from "node:path";
+} from "./argvs";
+import 
+  path,
+{ dirname } 
+  from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
