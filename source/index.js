@@ -210,6 +210,13 @@ if(!values.silent){
 };
   process.exit(0);
 }
+else if(values.setup){
+  var readObj = fs.
+  //bot setup route;
+  if(){
+    
+  }
+}
 
 
 
