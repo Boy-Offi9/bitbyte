@@ -25,6 +25,5 @@ export {
   help,
   verifyGit,
   spawnSync,
-  returnErr,
-  parseArgs
+  returnErr
 };
