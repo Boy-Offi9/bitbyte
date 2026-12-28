@@ -18,6 +18,12 @@
   "bin": {
     "bytebin": "./bit.sh"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercyphers/bytebin"
+  },
+  "private":false,
+  "license":"MIT",
   "dependencies": {},
   "devDependencies": {},
   "scripts": {
