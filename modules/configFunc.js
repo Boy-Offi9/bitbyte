@@ -63,5 +63,11 @@ export function help(){
 }
 
 export function returnErr(e){
-  console.error(`${e?.stack || "unknown" }: An error occured while processing request`);
+  var errDetail = (e?.stack || e?.message || "unknown")
+  console.error(`${errDetail}: An error occured while processing request`);
+  
+  return {
+    ok:false,
+    reason: errDetail
+  }
 }
