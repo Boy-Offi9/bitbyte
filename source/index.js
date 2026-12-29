@@ -215,7 +215,7 @@ if(!values?.silent){
   process.exit(0);
 }
    /*bot setup route;*/
-else if(values?.swa){
+else if(values?.sW){
   
   var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
@@ -258,7 +258,7 @@ else if(values?.swa){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-   console.log(values);
+   console.log(executionPath);
 }
 
     
