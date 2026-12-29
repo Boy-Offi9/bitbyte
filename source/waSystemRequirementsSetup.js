@@ -6,6 +6,48 @@ import
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
-export default async function satisfyWaRequirements(config={}){
-  console.log(config);
+export default async function satisfyWaRequirements(config={},format){
+  format = format ? format?.trim?.toLowerCase() : null  
+  /*
+  --sW subcommand is also inly deploying whatsapp bots
+  */ 
+if(config?.category?.trim?.toLowerCase() !=="WAB"){
+   console.error(`--sW can only run whatsapp bots, try other commands`);
+    process.exitCode = 1;
+  }
+  
+  var installer = config?.installer?.trim();
+  if(config['.npmrc']?.required === true){
+    var npmrcKeys = Object.keys(config['.npmrc']?.options);
+    var npmrcValues = Object.values(config['.npmrc']?.options);
+    
+    var npmrcPathInDir = config['.npmrc'].hasNpmrc ? config['.npmrc'].npmrcPath : `${config?.path}/.npmrc`;
+    
+    if(!fs.existsSync(npmrcPathInDir)){
+      fs.writeFileSync(npmrcPathInDir,"")
+    }
+    else{
+      var readNpmrc = fs.readFileSync(npmrcPathInDir,"utf8");
+      
+      var existingKeys = new Set(
+    readNpmrc
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(line => line && !line.startsWith('#') && !line.startsWith(';'))
+      .map(line => line.split('=')[0].trim())
+  );
+      console.log(existingKeys);
+    }
+    
+  }
+  
+  
+  if(format === "noauth"){
+     
+  }
+  else if(format === "sessiononly"){
+    
+  }
+  else{
+  //console.log(config);
 }
