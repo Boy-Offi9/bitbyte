@@ -34,8 +34,13 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         */
         keysAndVar += `${npmrcKeys[i]?.trim()}=${(Boolean(npmrcValues[i]) || false)}\n`
       }
-      console.log(keysAndVar);
-      fs.writeFileSync(npmrcPathInDir,String(keysAndVar))
+      if(!values.silent){
+        console.log("setting .npmrc configuration....");
+      };
+      fs.writeFileSync(npmrcPathInDir,String(keysAndVar));
+   if(!values.silent){
+        console.log(".npmrc configuration complete....");
+      };
     }
     else{
       var readNpmrc = fs.readFileSync(npmrcPathInDir,"utf8");
@@ -47,7 +52,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';'))
       .map(line => line.split('=')[0].trim())
   );
-      //console.log(existingKeys);
+    console.log(existingKeys);
     }
     
   }
