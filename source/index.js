@@ -298,7 +298,7 @@ else if(!byteBinConf.allowBytebinSetUp){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-       var botDetails = await satisfyWa({byteBinConf});
+       var botDetails = await satisfyWa({byteBinConf},"noAuth");
  }
 
     
