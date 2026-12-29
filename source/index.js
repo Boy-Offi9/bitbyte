@@ -232,7 +232,7 @@ else if(values?.setup){
     process.exit(1);
   }
   else{ 
-    
+    console.log(values);
      if(values['no-dir']){
        console.log(values);
      }
