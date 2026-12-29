@@ -234,7 +234,7 @@ else if(values?.setup){
   else{ 
     
      if(values['no-auth']){
-       console.log(values.slice());
+       console.log(values,positionals);
      }
     
   }
