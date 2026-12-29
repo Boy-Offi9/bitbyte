@@ -234,7 +234,14 @@ else if(values?.setup){
   else{ 
     
      if(values['no-auth']){
-       console.log(Object.keys(values));
+       var arrayArgsVerify = Object.keys(values).some(arg => args?.trim()?.toLowerCase() === 'phone' 
+                      || 
+         args?.trim()?.toLowerCase() === 'prefix'
+                      || 
+         args?.trim()?.toLowerCase() === 'session'
+                                               );
+       console.log(arrayArgsVerify);
+       
      }
     
   }
