@@ -258,13 +258,32 @@ else if(values?.sW){
 
     var byteBinConfigImport = await import(byteBinPath);
     var byteBinConf = byteBinConfigImport?.default;
-    console.log(require);
+    
+if(!byteBinConf){
+      returnErr(new Error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`));
+      process.exit(1);
+    }
+else if(!byteBinConf.allowBytebinSetUp){
+      returnErr(new Error(`ByteBin setup has been disable by the Author, choose another program, revoking directory...`));
+  if(!values['no-rm-dir']){
+  await fs.rm(executionPath,{
+    recursive:true,
+    force:true
+  },(err)=>{
+    if(err){
+      returnErr(new Error(`failed revoking ${executionPath}, manually revoke from your directory tree to save resource if not needed`));
+      process.exit(1);
+    }
+  });
+  }
+  process.exit(1);
+    }
     
 
  if (values['no-auth']) {
   const activeFlags = Object.keys(values).filter((key) => Boolean(values[key]));
    
-  if ((activeFlags.length > 3 ) || positionals.length > 0) {
+  if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
     process.exit(1);
   }
