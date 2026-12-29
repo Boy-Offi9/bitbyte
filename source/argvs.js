@@ -41,7 +41,7 @@ try{
       type: "string"
     },
 
-    setup: {
+    sW: {
       type: "string",
     },
     session:{
