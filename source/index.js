@@ -78,7 +78,7 @@ if (values?.help) {
   -i, --install <name>       clone the named bot into ./<name>
   -h, --help                 show this message
   -d --devs                  List all contributors
-     --setup.                setup a selected bot or program
+     --setup                 setup a selected bot or program
   `);
   process.exit(0);
 }
