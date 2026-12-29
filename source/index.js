@@ -265,13 +265,15 @@ if(!byteBinConf){
     }
 else if(!byteBinConf.allowBytebinSetUp){
       returnErr(new Error(`ByteBin setup has been disable by the Author, choose another program`));
+  
+  
   if(!values['no-rm-dir']){
     console.log(`removing ${executionPath}...`);
     
   await fs.promises.rm(executionPath,{
     recursive:true,
     force:true
-  },(err)=>{
+  },(err,success)=>{
     if(err){
       console.log(`failed revoking ${executionPath}, manually revoke from your directory tree to save resource if not needed`);
     }
