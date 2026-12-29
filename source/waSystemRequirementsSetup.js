@@ -51,3 +51,4 @@ if(config?.category?.trim?.toLowerCase() !=="WAB"){
   else{
   //console.log(config);
 }
+};
