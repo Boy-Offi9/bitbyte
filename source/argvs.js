@@ -57,6 +57,9 @@ try{
     'no-auth':{
       type: "boolean",
       short: "N"
+    },
+    'no-rm-dir':{
+      type:"boolean"
     }
   },
   allowPositionals: true,
