@@ -138,7 +138,7 @@ else if (values?.install) {
     console.error(
       "--install or -i needs a bot name, run `bytebin --list` to see the available ones"
     );
-    process.exit(1);
+    process.exitCode = 1;
   }
    
   
@@ -150,7 +150,7 @@ else if (values?.install) {
     bots = JSON.parse(readRegistry);
   } catch {
     console.error("the bytebin registry file has been tampered with, re-installation is required");
-    process.exit(1);
+    process.exitCode = 1;
   }
 
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
@@ -159,7 +159,7 @@ else if (values?.install) {
     console.error(
       `unknown bot: ${installName}, run \`bytebin --list\` to see the available ones`
     );
-    process.exit(1);
+    process.exitCode = 1;
   };
 
   var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
@@ -171,7 +171,7 @@ else if (values?.install) {
   var alreadyAt = [target, path.join(os.homedir(), installName), path.join(process.cwd(), installName.toLowerCase())].find(fs.existsSync);
   if(alreadyAt){
     console.error(`${installName} already exists at ${alreadyAt}, remove it first or pick another name with --dir`);
-    process.exit(1);
+    process.exitCode = 1;
   }
 
   var pre_path_popped = target.split(path.sep);
@@ -196,7 +196,7 @@ fs.mkdirSync(String(pre_path_popped),{
     if(!values.silent){
      console.log(`${installName} already exists in ${target} directory`);
     };
-    process.exit(1);
+    process.exitCode = 1;
   };
   
   if(!values.silent){
@@ -213,7 +213,7 @@ fs.mkdirSync(String(pre_path_popped),{
 if(!values?.silent){
   console.log(`${bot.name} installation success to path ${target}`);
 };
-  process.exit(0);
+  process.exitCode = 1;
 }
    /*bot setup route;*/
 else if(values?.sW){
@@ -225,13 +225,13 @@ else if(values?.sW){
     console.error(
       `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
     );
-    process.exit(1);
+    process.exitCode = 1;
   };
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
    
      returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --sW ${setupName} --dir </path/to/${setupName}`));
-    process.exit(1);
+    process.exitCode = 1;
   }
   else{ 
 
@@ -249,12 +249,12 @@ else if(values?.sW){
 
     if(!executionPath){
       returnErr(new Error(`${setupName} could not be found in ${executionPath} or does not exists in your directory tree`));
-      process.exit(1);
+      process.exitCode = 1;
     }
  
     if(!fs.existsSync(byteBinPath)){
       returnErr(new Error(`${setupName} could not be setup because it is not supported at the moment, please wait for an update if possible`));
-      process.exit(1);
+      process.exitCode = 1;
     };
 
     var byteBinConfigImport = await import(byteBinPath);
@@ -293,7 +293,7 @@ else if(!byteBinConf.allowBytebinSetUp){
    
   if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
-    process.exiCode =1;
+    process.exitCode =1;
   }
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
