@@ -247,11 +247,13 @@ else if(values?.sW){
     var byteBinPath = `${executionPath}/bytebin.config.mjs`;
 
     if(!executionPath){
-      returnErr(new Error(`${setupName} could not be found in }${executionPath} or does not exists in your directory tree`));
+      returnErr(new Error(`${setupName} could not be found in ${executionPath} or does not exists in your directory tree`));
+      process.exit(1);
     }
  
     if(!fs.existsSync(byteBinPath)){
       returnErr(new Error(`${setupName} could not be setup because it is not supported at the moment, please wait for an update if possible`));
+      process.exit(1);
     };
 
     var byteBinConfig = await import(byteBinPath);
