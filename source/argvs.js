@@ -53,6 +53,10 @@ try{
     },
     prefix: {
       type: "string"
+    },
+    'no-auth':{
+      type: "boolean",
+      short: "N"
     }
   },
   allowPositionals: true,
