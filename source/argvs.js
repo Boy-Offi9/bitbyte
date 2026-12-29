@@ -41,7 +41,7 @@ try{
       type: "string"
     },
 
-    setup: {
+    sW: {
       type: "string",
     },
     session:{
@@ -53,6 +53,13 @@ try{
     },
     prefix: {
       type: "string"
+    },
+    'no-auth':{
+      type: "boolean",
+      short: "N"
+    },
+    'no-rm-dir':{
+      type:"boolean"
     }
   },
   allowPositionals: true,
