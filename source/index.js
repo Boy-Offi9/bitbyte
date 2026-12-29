@@ -259,7 +259,7 @@ else if(values?.sW){
 
     var byteBinConfigImport = await import(byteBinPath);
     var byteBinConf = byteBinConfigImport?.default;
-    
+    byteBinConf.path = String(executionPath);
 if(!byteBinConf){
       returnErr(new Error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`));
       process.exitCode = 1;
