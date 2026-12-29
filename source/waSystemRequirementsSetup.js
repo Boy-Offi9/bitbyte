@@ -54,8 +54,9 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .map(line => line.trim())
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';'))
       .map(line => line.split('=')[0].trim())
-  );
-    console.log(...existingKeys);
+       var filteredNpmrc = [...existingKeys];
+       console.log(filteredNpmrc);
+         
     }
     
   }
