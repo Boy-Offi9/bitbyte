@@ -258,7 +258,8 @@ else if(values?.sW){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-   console.log(executionPath);
+   var bytebinFileJs = `${executionPath}/bytebin.config.js`;
+   console.log(fs.existsSync(bytebinFileJs));
 }
 
     
