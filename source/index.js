@@ -229,7 +229,7 @@ else if(values?.sW){
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
    
-     returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`));
+     returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --sW ${setupName} --dir </path/to/${setupName}`));
     process.exit(1);
   }
   else{ 
@@ -244,10 +244,20 @@ else if(values?.sW){
       : 
       null;
 
+    var byteBinPath = `${executionPath}/bytebin.config.js`;
+
     if(!executionPath){
       returnErr(new Error(`${setupName} could not be found in }${executionPath} or does not exists in your directory tree`));
     }
+ 
+    if(!fs.existsSync(byteBinPath)){
+      returnErr(new Error(`${setupName} is could be setup because it no more supported, please wait for an update if possible`));
+    };
+
+    var byteBinConfig = await import(byteBinPath);
+    console.log(byteBinConfig);
     
+
  if (values['no-auth']) {
   const activeFlags = Object.keys(values).filter((key) => Boolean(values[key]));
    
@@ -258,8 +268,7 @@ else if(values?.sW){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-   var byteBinPath = `${executionPath}/bytebin.config.js`
-  console.log(fs.existsSync(byteBinPath));
+       
  }
 
     
