@@ -32,7 +32,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         /*
         loop through keys and set .npmrc any better guess
         */
-        keysAndVar += `${npmrcKeys[i]?.trim()}=${(npmrcValues[i]?.trim() || false)}\n`
+        keysAndVar += `${npmrcKeys[i]?.trim()}=${(Boolean(npmrcValues[i]) || false)}\n`
       }
       console.log(keysAndVar);
       //fs.writeFileSync(npmrcPathInDir,"")
