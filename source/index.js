@@ -215,7 +215,7 @@ if(!values?.silent){
   process.exit(0);
 }
    /*bot setup route;*/
-else if(values?.setup){
+else if(values?.swa){
   
   var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
