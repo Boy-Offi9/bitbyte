@@ -53,7 +53,8 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .split(/\r?\n/)
       .map(line => line.trim())
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';'))
-      .map(line => line.split('=')[0].trim())
+      .map(line => line.split('=')[0].trim()));
+      
        var filteredNpmrc = [...existingKeys];
        console.log(filteredNpmrc);
          
@@ -63,6 +64,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
   
   
   if(format === "noauth"){
+                           
      
   }
   else if(format === "sessiononly"){
