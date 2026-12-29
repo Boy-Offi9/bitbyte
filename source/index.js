@@ -259,7 +259,7 @@ else if(values?.sW){
     if user choose to install with no authentication but allow the bot or service to run from start
    */
    var bytebinFileJs = String(executionPath)?.replace(os.homedir(),"");
-   console.log(bytebinFileJs);
+   console.log(executionPath);
 }
 
     
