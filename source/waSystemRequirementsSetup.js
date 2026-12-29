@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default async function satisfyWaRequirements(config={},format){
-  format = format ? format?.trim?.toLowerCase() : null  
+  format = format ? format?.trim()?.toLowerCase() : null  
   /*
   --sW subcommand is also inly deploying whatsapp bots
   */ 
