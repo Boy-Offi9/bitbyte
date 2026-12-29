@@ -261,29 +261,30 @@ else if(values?.sW){
     
 if(!byteBinConf){
       returnErr(new Error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`));
-      process.exit(1);
+      process.exitCode = 1;
     }
+  
 else if(!byteBinConf.allowBytebinSetUp){
-      returnErr(new Error(`ByteBin setup has been disable by the Author, choose another program`));
+      returnErr(new Error(`ByteBin setup has been disable by the Author,please choose another program`));
   
   
   if(!values['no-rm-dir']){
     console.log(`removing ${executionPath}...`);
-    
+    try{   
   await fs.promises.rm(executionPath,{
     recursive:true,
     force:true
-  },(err,success)=>{
+  })
+      console.log(`${executionPath} removed....done.`);
+   process.exitCode = 1;  
+  }catch(err){
     if(err){
       console.log(`failed revoking ${executionPath}, manually revoke from your directory tree to save resource if not needed`);
     }
-    else{
-      console.log(`${executionPath} removed....done.`);
+  process.exitCode = 1
     }
-  });
   }
-  process.exit(1);
-    }
+}
     
 
  if (values['no-auth']) {
@@ -291,7 +292,7 @@ else if(!byteBinConf.allowBytebinSetUp){
    
   if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
-    process.exit(1);
+    process.exiCode =1;
   }
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
