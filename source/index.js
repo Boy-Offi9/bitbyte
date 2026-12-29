@@ -233,17 +233,16 @@ else if(values?.setup){
   }
   else{ 
     
-     if(values['no-auth']){
-       var arrayArgsVerify = Object.keys(values).some(arg => 
-         arg?.trim()?.toLowerCase() === 'phone' 
-                      || 
-         arg?.trim()?.toLowerCase() === 'prefix'
-                      || 
-         arg?.trim()?.toLowerCase() === 'session'
-                                               );
-    console.log(arrayArgsVerify);
-       
-     }
+ if (values['no-auth']) {
+  const activeFlags = Object.keys(values).filter((key) => Boolean(values[key]));
+console.log(activeFlags);
+   
+  if (activeFlags.length > 1 || positionals.length > 0) {
+    returnErr(new Error('subcommand call --no-auth cannot include any other value'));
+    process.exit(1);
+  }
+}
+
     
   }
   
