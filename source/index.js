@@ -231,8 +231,11 @@ else if(values?.setup){
      returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --setup ${setupName} --dir </path/to/${setupName}`));
     process.exit(1);
   }
-  else{
-     //soon to update
+  else{ 
+    
+     if(values['no-dir']){
+       console.log(values);
+     }
     
   }
   
