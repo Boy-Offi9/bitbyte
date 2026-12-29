@@ -46,7 +46,7 @@ bytebin [options]
   -i, --install <name>   clone the named bot into ./<name>
   -h, --help             show this message
   -d, —-devs             list all contributors
-      --setup             setup a selected bot or program
+      --sW             setup a selected whatsapp bot
 
 ```
 
