@@ -27,7 +27,7 @@ import
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 var verified_response = await verifyGit();
-var require = createRequire(import.meta.ur);
+var require = createRequire(import.meta.url);
 if (!verified_response.ok) {
   console.error(
     verified_response.reason ||
