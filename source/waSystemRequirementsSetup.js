@@ -24,7 +24,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     var npmrcPathInDir = config['.npmrc'].hasNpmrc ? config['.npmrc'].npmrcPath : `${config?.path}/.npmrc`;
     
     if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
-      console.log(npmrcKeys,npmrcValues);
+      //console.log(npmrcKeys,npmrcValues);
       //store values
       var keysAndVar = "";
       
@@ -35,7 +35,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         keysAndVar += `${npmrcKeys[i]?.trim()}=${(Boolean(npmrcValues[i]) || false)}\n`
       }
       console.log(keysAndVar);
-      //fs.writeFileSync(npmrcPathInDir,"")
+      fs.writeFileSync(npmrcPathInDir,String(keysAndVar))
     }
     else{
       var readNpmrc = fs.readFileSync(npmrcPathInDir,"utf8");
