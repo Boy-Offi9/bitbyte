@@ -13,6 +13,7 @@ import {
   returnErr,
   createRequire,
 } from "../modules/module.js";
+import satisfyWa from "waSystemRequirementsSetup.js"
 import {
   parseJson
 } from "../modules/configFunc.js";
@@ -297,7 +298,7 @@ else if(!byteBinConf.allowBytebinSetUp){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-       
+       var botDetails = await satisfyWa();
  }
 
     
