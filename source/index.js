@@ -235,7 +235,7 @@ else if(values?.setup){
     
      if(values['no-auth']){
        var arrayArgsVerify = Object.keys(values).some(arg => 
-         args.trim()?.toLowerCase() === 'phone' 
+         arg?.trim()?.toLowerCase() === 'phone' 
                       || 
          arg?.trim()?.toLowerCase() === 'prefix'
                       || 
