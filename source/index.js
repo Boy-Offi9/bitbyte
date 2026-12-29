@@ -234,7 +234,7 @@ else if(values?.setup){
   else{ 
     
      if(values['no-auth']){
-       console.log(values,positionals);
+       console.log(Object.keys(values));
      }
     
   }
