@@ -5,7 +5,7 @@ import
   from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-
+import { fs } from "../modules/module.js";
 export default async function satisfyWaRequirements(config={},format){
   format = format ? format?.trim()?.toLowerCase() : null  
   /*
