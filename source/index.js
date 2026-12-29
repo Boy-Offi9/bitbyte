@@ -217,7 +217,7 @@ if(!values?.silent){
    /*bot setup route;*/
 else if(values?.sW){
   
-  var setupName = values?.setup?.trim()?.toLowerCase();
+  var setupName = values?.sW?.trim()?.toLowerCase();
   var readObj = parseJson();
   var specificObject = readObj.some(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
   if(!specificObject){
