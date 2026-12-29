@@ -26,7 +26,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
       console.log(npmrcKeys,npmrcValues);
       //store values
-      var keysAndVar = null;
+      var keysAndVar = "";
       
       for(var i = 0; i < npmrcKeys.length; i++){
         /*
