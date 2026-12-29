@@ -25,6 +25,16 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     
     if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
       console.log(npmrcKeys,npmrcValues);
+      //store values
+      var keysAndVar = null;
+      
+      for(var i = 0; i < npmrcKeys.length; i++){
+        /*
+        loop through keys and set .npmrc any better guess
+        */
+        keysAndVar += `${npmrcKeys[i]?.trim()}=${(npmrcValues[i]?.trim() || false)}\n`
+      }
+      console.log(keysAndVar);
       //fs.writeFileSync(npmrcPathInDir,"")
     }
     else{
@@ -37,7 +47,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';'))
       .map(line => line.split('=')[0].trim())
   );
-      console.log(existingKeys);
+      //console.log(existingKeys);
     }
     
   }
