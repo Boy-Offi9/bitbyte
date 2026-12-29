@@ -10,7 +10,8 @@ import {
   verifyGit,
   process,
   spawnSync,
-  returnErr
+  returnErr,
+  createRequire,
 } from "../modules/module.js";
 import {
   parseJson
@@ -25,9 +26,8 @@ import
   from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-
 var verified_response = await verifyGit();
-
+var require = createRequire(import.meta.ur);
 if (!verified_response.ok) {
   console.error(
     verified_response.reason ||
