@@ -216,6 +216,7 @@ if(!values?.silent){
 }
    /*bot setup route;*/
 else if(values?.setup){
+  
   var setupName = values?.setup?.trim()?.toLowerCase();
   var readObj = parseJson();
   var specificObject = readObj.some(arg=> arg?.name?.trim()?.toLowerCase() === setupName);
@@ -232,14 +233,32 @@ else if(values?.setup){
     process.exit(1);
   }
   else{ 
+
+    var executionPath = fs.existsSync(path.join(os.homedir(),setupName))
+      ?
+      path.join(os.homedir(),setupName)
+      : 
+      fs.existsSync(String(values?.dir)) 
+      ? 
+      String(values?.dir) 
+      : 
+      null;
+
+    if(!executionPath){
+      returnErr(new Error(`${setupName} could not be found in }${executionPath} or does not exists in your directory tree`));
+    }
     
  if (values['no-auth']) {
   const activeFlags = Object.keys(values).filter((key) => Boolean(values[key]));
    
-  if (activeFlags.length > 2 || positionals.length > 0) {
+  if ((activeFlags.length > 3 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
     process.exit(1);
   }
+    /*
+    if user choose to install with no authentication but allow the bot or service to run from start
+   */
+   console.log(values);
 }
 
     
