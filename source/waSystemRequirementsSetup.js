@@ -56,9 +56,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .map(line => line.split('=')[0].trim()));
       
        var filteredNpmrc = [...existingKeys];
-       var npmrcOptions = config['.npmrc']?.options;
-        console.log(...npmrcOptions);
-            
+       //be continued soon
     }
     
   }
