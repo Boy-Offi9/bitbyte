@@ -256,8 +256,9 @@ else if(values?.sW){
       process.exit(1);
     };
 
-    var byteBinConfig = await import(byteBinPath);
-    console.log(byteBinConfig);
+    var byteBinConfigImport = await import(byteBinPath);
+    var byteBinConf = byteBinConfigImport?.default;
+    console.log(byteBinConf);
     
 
  if (values['no-auth']) {
