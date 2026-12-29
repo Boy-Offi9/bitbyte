@@ -23,8 +23,9 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     
     var npmrcPathInDir = config['.npmrc'].hasNpmrc ? config['.npmrc'].npmrcPath : `${config?.path}/.npmrc`;
     
-    if(!fs.existsSync(npmrcPathInDir)){
-      fs.writeFileSync(npmrcPathInDir,"")
+    if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathOnDir,"utf8")?.trim())){
+      console.log(npmrcKeys,npmrcValues);
+      //fs.writeFileSync(npmrcPathInDir,"")
     }
     else{
       var readNpmrc = fs.readFileSync(npmrcPathInDir,"utf8");
