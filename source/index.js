@@ -71,6 +71,20 @@ if (values?.version && positionals.length > 0) {
   }
 }
 
+//routes that read the registry verify it first; version, help and devs
+//must work without the git probe, even offline or on a broken install
+const needsRegistry = Boolean(values?.list || values?.install || values?.sW);
+if (needsRegistry) {
+  var verified_response = await verifyGit();
+  if (!verified_response.ok) {
+    console.error(
+      verified_response.reason ||
+        "unknown error, reinstall required or wait for a stable version"
+    );
+    process.exit(1);
+  }
+}
+
 if (values?.help) {
   console.log(`usage: bytebin [options]
 
@@ -229,8 +243,8 @@ else if(values?.sW){
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
    
-     returnErr(new Error(`${setupName} was no found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --sW ${setupName} --dir </path/to/${setupName}`));
-    process.exitCode = 1;
+     console.error(`${setupName} was not found in your directory tree or the path to ${setupName} is not specified, cmd: bytebin --install ${setupName} to install ${setupName} or bytebin --sW ${setupName} --dir </path/to/${setupName}`);
+    process.exit(1);
   }
   else{ 
 
@@ -247,25 +261,25 @@ else if(values?.sW){
     var byteBinPath = `${executionPath}/bytebin.config.mjs`;
 
     if(!executionPath){
-      returnErr(new Error(`${setupName} could not be found in ${executionPath} or does not exists in your directory tree`));
-      process.exitCode = 1;
+      console.error(`${setupName} could not be found in your directory tree`);
+      process.exit(1);
     }
  
     if(!fs.existsSync(byteBinPath)){
-      returnErr(new Error(`${setupName} could not be setup because it is not supported at the moment, please wait for an update if possible`));
-      process.exitCode = 1;
+      console.error(`${setupName} could not be setup because it is not supported at the moment, please wait for an update if possible`);
+      process.exit(1);
     };
 
     var byteBinConfigImport = await import(byteBinPath);
     var byteBinConf = byteBinConfigImport?.default;
     if(!byteBinConf){
-      returnErr(new Error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`));
+      console.error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`);
       process.exit(1);
     }
     byteBinConf.path = String(executionPath);
 
     if(!byteBinConf.allowBytebinSetUp){
-      returnErr(new Error(`ByteBin setup has been disable by the Author,please choose another program`));
+      console.error(`ByteBin setup has been disabled by the Author, please choose another program`);
   
   
   if(!values['no-rm-dir']){
