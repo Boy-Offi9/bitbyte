@@ -159,8 +159,8 @@ else if (values?.install) {
     console.error(
       `unknown bot: ${installName}, run \`bytebin --list\` to see the available ones`
     );
-    process.exitCode = 1;
-  };
+    process.exit(1);
+  }
 
   var target = values.dir ? String(path.join(os.homedir(),`${values.dir}`,installName )) : path.join(process.cwd(), String(bot.name)?.trim()?.toLowerCase());
 
@@ -171,7 +171,7 @@ else if (values?.install) {
   var alreadyAt = [target, path.join(os.homedir(), installName), path.join(process.cwd(), installName.toLowerCase())].find(fs.existsSync);
   if(alreadyAt){
     console.error(`${installName} already exists at ${alreadyAt}, remove it first or pick another name with --dir`);
-    process.exitCode = 1;
+    process.exit(1);
   }
 
   var pre_path_popped = target.split(path.sep);
@@ -213,7 +213,6 @@ fs.mkdirSync(String(pre_path_popped),{
 if(!values?.silent){
   console.log(`${bot.name} installation success to path ${target}`);
 };
-  process.exitCode = 1;
 }
    /*bot setup route;*/
 else if(values?.sW){
@@ -259,13 +258,13 @@ else if(values?.sW){
 
     var byteBinConfigImport = await import(byteBinPath);
     var byteBinConf = byteBinConfigImport?.default;
-    byteBinConf.path = String(executionPath);
-if(!byteBinConf){
+    if(!byteBinConf){
       returnErr(new Error(`${setupName} setup failed, configuration file is empty or has been tampered with, please wait for an update or re-install program`));
-      process.exitCode = 1;
+      process.exit(1);
     }
-  
-else if(!byteBinConf.allowBytebinSetUp){
+    byteBinConf.path = String(executionPath);
+
+    if(!byteBinConf.allowBytebinSetUp){
       returnErr(new Error(`ByteBin setup has been disable by the Author,please choose another program`));
   
   
